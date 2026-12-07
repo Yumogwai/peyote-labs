@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Hero } from '@/components/home/hero'
+import { SplitPlates } from '@/components/home/split-plates'
 import { MineralBackdrop } from '@/components/mineral-backdrop'
 import { PrimaryCta, TextLink, SectionHeading, Eyebrow } from '@/components/primitives'
 import { StudioPhoto } from '@/components/studio-photo'
@@ -23,48 +24,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <SplitSection />
+      <SplitPlates />
       <ServicesList />
       <ProductPanels />
       <HowWeWork />
       <StudioStrip />
       <ContactStrip />
     </>
-  )
-}
-
-function SplitSection() {
-  return (
-    <section className="border-b border-border">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 md:grid-cols-2">
-        <div className="border-b border-border p-8 sm:p-12 md:border-b-0 md:border-r">
-          <Eyebrow>Services</Eyebrow>
-          <h3 className="mt-4 font-display text-2xl font-medium">
-            We build and grow digital systems for businesses.
-          </h3>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Websites, SEO, audits, creative, and paid — the same craft we put into our own
-            products, applied to your growth.
-          </p>
-          <div className="mt-6">
-            <TextLink href="/services">Explore services</TextLink>
-          </div>
-        </div>
-        <div className="p-8 sm:p-12">
-          <Eyebrow>Products</Eyebrow>
-          <h3 className="mt-4 font-display text-2xl font-medium">
-            We ship products we use and maintain.
-          </h3>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            JobCommand and WellFitCV are live SaaS with real users — not demos or side
-            projects.
-          </p>
-          <div className="mt-6">
-            <TextLink href="/products">See the products</TextLink>
-          </div>
-        </div>
-      </div>
-    </section>
   )
 }
 

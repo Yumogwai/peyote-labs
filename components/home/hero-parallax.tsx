@@ -76,7 +76,7 @@ export function HeroParallax() {
 
       <div
         data-depth="-24"
-        className="absolute -left-[4%] top-[18%] w-[46vw] will-change-transform md:left-[13%] md:top-[25%] md:w-[min(28vw,440px)]"
+        className="absolute -left-[4%] top-[18%] w-[46vw] will-change-transform md:left-[13%] md:top-[15%] md:w-[min(28vw,440px)]"
       >
         <Image
           src="/hero/hand.webp"
@@ -90,7 +90,7 @@ export function HeroParallax() {
 
       <div
         data-depth="38"
-        className="absolute left-[44%] top-[6%] w-[46vw] will-change-transform md:left-[47%] md:top-[8%] md:w-[min(28vw,430px)]"
+        className="absolute left-[44%] top-[6%] w-[46vw] will-change-transform md:left-[47%] md:top-[4%] md:w-[min(28vw,430px)]"
       >
         <Image
           src="/hero/cactus.webp"
