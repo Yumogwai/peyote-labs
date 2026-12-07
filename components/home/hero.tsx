@@ -2,11 +2,11 @@ import Link from 'next/link'
 import { HeroParallax } from '@/components/home/hero-parallax'
 
 const SECTIONS = [
-  { n: 'I', label: 'JobCommand', href: '/products/jobcommand' },
-  { n: 'II', label: 'WellFitCV', href: '/products/wellfitcv' },
-  { n: 'III', label: 'Services', href: '/services' },
-  { n: 'IV', label: 'About', href: '/about' },
-  { n: 'V', label: 'Contact', href: '/contact' },
+  { n: 'I', label: 'Websites', href: '/services/websites' },
+  { n: 'II', label: 'Mobile apps', href: '/services' },
+  { n: 'III', label: 'Automation', href: '/services' },
+  { n: 'IV', label: 'Internal systems', href: '/services' },
+  { n: 'V', label: 'Design', href: '/services' },
 ]
 
 export function Hero() {
@@ -28,11 +28,11 @@ export function Hero() {
         </div>
 
         <nav
-          aria-label="Sections"
+          aria-label="What we do"
           className="animate-rise -mb-12 grid w-fit shrink-0 md:-mb-[clamp(1.5rem,2.85vw,3rem)] grid-cols-[auto_auto] items-baseline gap-x-7 gap-y-1.5 [animation-delay:180ms]"
         >
           {SECTIONS.map((s) => (
-            <Link key={s.href} href={s.href} className="group col-span-2 grid grid-cols-subgrid items-baseline rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pop">
+            <Link key={s.label} href={s.href} className="group col-span-2 grid grid-cols-subgrid items-baseline rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pop">
               <span className="text-center font-display text-base text-foreground/75">{s.n}</span>
               <span className="text-[clamp(1.375rem,2.1vw,2rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-pop group-focus-visible:text-pop">
                 {s.label}
