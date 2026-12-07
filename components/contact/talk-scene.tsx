@@ -10,11 +10,10 @@ const H = 864;
 const FOCUS_X = 0.7;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 /**
- * Painted backdrop for "Talk to us", split into layers: the cherub glides down
- * into place as the section scrolls in, the woman lifts her head toward it while
+ * Painted backdrop for "Talk to us", split into layers: the cherub rides the
+ * scroll (down as you scroll down, back up as you scroll up), the woman lifts her head toward it while
  * the pointer moves and goes back to her phone when it rests. Touch: cherub only.
  */
 export function TalkScene() {
@@ -58,6 +57,7 @@ export function TalkScene() {
     let y = 0;
     let lookTarget = 0;
     let look = 0;
+    let away = 1;
     let rest = 0;
     let frame = 0;
 
@@ -75,13 +75,12 @@ export function TalkScene() {
       y += (ty - y) * 0.07;
       look += (lookTarget - look) * 0.05;
 
-      // 0 when the section's top enters at the bottom, 1 once it is near the top;
-      // until then the cherub hangs higher, over the section above
+      // Tied straight to scroll, both ways: 1 while the section's top is at the
+      // bottom of the screen (cherub high, over the section above), 0 once it
+      // reaches the top (cherub in place), past that he keeps sinking a little.
       const top = el.getBoundingClientRect().top;
-      const p = reduced
-        ? 1
-        : easeOut(clamp((innerHeight - top) / (innerHeight * 0.9)));
-      const away = 1 - p;
+      const target = reduced ? 0 : clamp(top / innerHeight, -0.3, 1);
+      away += (target - away) * 0.12;
       const d = reduced ? 10 : 26;
       ch.style.transform = `translate3d(${x * d - away * sw * 0.05}px, ${y * d - away * sh * 0.5}px, 0) rotate(${x * d * 0.06 - away * 9}deg)`;
       hd.style.transform = `rotate(${look * (reduced ? 3 : 6)}deg)`;
