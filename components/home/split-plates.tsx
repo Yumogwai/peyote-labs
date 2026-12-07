@@ -18,10 +18,10 @@ const PLATES = [
   {
     n: 'II',
     eyebrow: 'Products',
-    title: 'We ship products we use and maintain.',
-    body: 'JobCommand and WellFitCV are live SaaS with real users — not demos or side projects.',
-    cta: 'See the products',
-    href: '/products',
+    title: 'We build products from idea to launch.',
+    body: 'SaaS platforms, mobile apps, AI assistants and agents, dashboards, CRMs and booking tools, marketplaces, browser extensions — designed, built and shipped by the same two people.',
+    cta: 'Start a product',
+    href: '/contact',
     art: { src: '/hero/monitor.webp', w: 520, h: 860, cls: 'right-[2%] bottom-[-16%] w-[34%] -rotate-[4deg]' },
   },
 ]
