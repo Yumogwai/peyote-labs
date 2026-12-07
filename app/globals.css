@@ -16,6 +16,8 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-pop: var(--pop);
+  --color-pop-strong: var(--pop-strong);
+  --color-warning: #e8b04a;
   --color-accent-foreground: var(--bg);
   --color-primary: var(--accent);
   --color-primary-foreground: var(--bg);
@@ -48,6 +50,8 @@
   --accent-2: #c07d52;
   /* Peyote bloom — hero pop accent */
   --pop: #ff2d8a;
+  /* fills behind white text: 4.9:1 */
+  --pop-strong: #d81b6a;
 }
 
 @layer base {

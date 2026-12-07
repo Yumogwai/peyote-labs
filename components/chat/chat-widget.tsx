@@ -1,6 +1,6 @@
 'use client'
 
-import { X, Send, Loader2, AlertCircle, Check } from 'lucide-react'
+import { X, ArrowUp, ArrowRight, Loader2, AlertCircle, Check } from 'lucide-react'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
 import { saveChatHandoff } from '@/lib/chat-handoff'
@@ -60,15 +60,17 @@ function Launcher({ open, onClick }: { open: boolean; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className={`group inline-flex items-center gap-2.5 rounded-sm border px-4 py-2.5 text-sm font-medium shadow-lg shadow-black/30 backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pop ${
-        open
-          ? 'border-foreground bg-foreground text-background'
-          : 'border-foreground/60 bg-background/55 text-foreground hover:border-foreground hover:bg-foreground hover:text-background'
+      className={`group ml-auto flex items-center gap-2.5 rounded-sm px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-black/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
+        open ? 'bg-[#c01560]' : 'bg-pop-strong hover:bg-[#c01560]'
       }`}
       aria-label="Ask Peyote Labs"
       aria-expanded={open}
     >
-      <CactusIcon className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-6" />
+      {open ? (
+        <X className="h-5 w-5" aria-hidden />
+      ) : (
+        <CactusIcon bloom="#ffd27a" className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-6" />
+      )}
       Ask Peyote Labs
     </button>
   )
@@ -283,19 +285,25 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7" onKeyDown={handleKeyDown}>
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end sm:bottom-7 sm:right-7" onKeyDown={handleKeyDown}>
       {open && (
         <section
           ref={panelRef}
           aria-label="Peyote Labs chat"
-          className="mb-3 flex max-h-[min(32rem,70vh)] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-2xl shadow-black/30 animate-in slide-in-from-bottom-2 duration-200"
+          className="mb-3 flex max-h-[min(36rem,75vh)] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-md border border-foreground/10 bg-surface shadow-2xl shadow-black/50 animate-in fade-in slide-in-from-bottom-2 duration-200"
         >
-          <header className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
-            <p className="font-display text-base font-medium">Ask Peyote Labs</p>
+          <header className="flex shrink-0 items-center gap-3 border-b border-border px-5 py-4">
+            <CactusIcon halo className="h-8 w-8 shrink-0 text-foreground" />
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-lg leading-tight text-foreground">
+                Peyote <span className="italic text-pop">Labs</span>
+              </p>
+              <p className="text-xs text-muted-foreground">AI assistant · services and products</p>
+            </div>
             <button
               type="button"
               onClick={closeChat}
-              className="rounded-sm p-1 text-muted-foreground hover:bg-surface-2 hover:text-foreground focus-visible:outline-none"
+              className="rounded-sm p-1.5 text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
               aria-label="Close chat"
             >
               <X className="h-4 w-4" />
@@ -304,25 +312,26 @@ export function ChatWidget() {
 
           <div
             ref={messagesScrollRef}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain p-4"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-5 py-5"
           >
             {/* Privacy banner */}
             {state.showPrivacyBanner && (
-              <div className="mb-4 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-xs leading-relaxed text-accent-foreground">
-                This chat is for Peyote Labs services only. We store messages under an anonymous ID.
-                Do not share passwords, API keys, payment cards, or other secrets here.
-                <a href="/privacy" className="underline hover:no-underline ml-1">
-                  Privacy policy
-                </a>
-                <div className="flex gap-2 mt-2">
-                  <button
-                    type="button"
-                    onClick={acceptPrivacy}
-                    className="text-xs px-2 py-1 rounded border border-accent/40 hover:bg-accent/20 transition-colors"
-                  >
-                    I agree
-                  </button>
-                </div>
+              <div className="mb-5 rounded-md border-l-2 border-pop bg-surface-2 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                <p>
+                  This chat is for Peyote Labs services only. We store messages under an anonymous ID.
+                  Do not share passwords, API keys, payment cards, or other secrets here.{' '}
+                  <a href="/privacy" className="text-foreground underline underline-offset-2 hover:no-underline">
+                    Privacy policy
+                  </a>
+                </p>
+                <button
+                  type="button"
+                  onClick={acceptPrivacy}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-pop-strong px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#c01560]"
+                >
+                  <Check className="h-3.5 w-3.5" aria-hidden />
+                  I agree
+                </button>
               </div>
             )}
 
@@ -330,19 +339,20 @@ export function ChatWidget() {
             <div className="flex flex-col gap-3">
               {state.messages.length === 0 && !state.showPrivacyBanner && (
                 <>
-                  <p className="rounded-lg border border-border bg-background px-3 py-3 text-sm leading-relaxed text-foreground">
+                  <p className="max-w-[88%] rounded-md rounded-bl-sm bg-surface-2 px-3.5 py-2.5 text-sm leading-relaxed text-foreground">
                     Tell us what you are trying to improve — your website, SEO, lead flow, creative, or paid campaigns.
                   </p>
-                  <div className="flex flex-wrap gap-2" aria-label="Suggested questions">
+                  <div className="mt-1 flex flex-col gap-1.5" aria-label="Suggested questions">
                     {SUGGESTIONS.map((suggestion) => (
                       <button
                         key={suggestion}
                         type="button"
                         onClick={() => handleSuggestionClick(suggestion)}
                         disabled={state.status !== 'idle' || state.showPrivacyBanner}
-                        className="rounded-full border border-accent/40 px-3 py-2 text-left text-xs text-accent transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="group flex items-center justify-between gap-3 rounded-sm border border-border px-3.5 py-2.5 text-left text-sm text-foreground/85 transition-colors hover:border-pop/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {suggestion}
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-pop" aria-hidden />
                       </button>
                     ))}
                   </div>
@@ -352,14 +362,14 @@ export function ChatWidget() {
               {state.messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex gap-2 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                  className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   data-chat-message={message.role}
                 >
                   <div
-                    className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
+                    className={`max-w-[85%] whitespace-pre-wrap rounded-md px-3.5 py-2.5 text-sm leading-relaxed ${
                       message.role === 'user'
-                        ? 'bg-accent text-accent-foreground rounded-tr-sm'
-                        : 'bg-background border border-border text-foreground rounded-tl-sm'
+                        ? 'rounded-br-sm bg-pop-strong text-white'
+                        : 'rounded-bl-sm bg-surface-2 text-foreground'
                     }`}
                   >
                     {message.content}
@@ -369,60 +379,59 @@ export function ChatWidget() {
 
               {/* Loading indicator */}
               {state.status === 'sending' && (
-                <div className="flex gap-2 justify-start">
-                  <div className="flex items-center gap-1.5 rounded-2xl bg-background border border-border px-3 py-2 text-sm text-muted-foreground">
-                    <Loader2 className="h-4 w-4 animate-spin text-accent" />
-                    <span>Thinking…</span>
+                <div className="flex justify-start">
+                  <div className="flex items-center gap-1 rounded-md rounded-bl-sm bg-surface-2 px-3.5 py-3" aria-label="Thinking">
+                    {[0, 150, 300].map((d) => (
+                      <span
+                        key={d}
+                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-pop motion-reduce:animate-none"
+                        style={{ animationDelay: `${d}ms` }}
+                      />
+                    ))}
                   </div>
                 </div>
               )}
 
               {/* Error states */}
               {state.status === 'error' && (
-                <div className="flex gap-2 justify-start">
-                  <div className="flex items-center gap-2 rounded-2xl border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                    <AlertCircle className="h-4 w-4 flex-shrink-0" />
-                    <span>{state.errorMessage}</span>
-                  </div>
+                <div className="flex items-start gap-2 rounded-md border-l-2 border-destructive text-destructive bg-surface-2 px-3 py-2.5 text-sm">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                  <span>{state.errorMessage}</span>
                 </div>
               )}
 
               {state.status === 'rate_limited' && (
-                <div className="flex gap-2 justify-start">
-                  <div className="flex items-center gap-2 rounded-2xl border border-warning/50 bg-warning/10 px-3 py-2 text-sm text-warning">
-                    <AlertCircle className="h-4 w-4 flex-shrink-0" />
-                    <span>{state.errorMessage}</span>
-                  </div>
+                <div className="flex items-start gap-2 rounded-md border-l-2 border-warning text-warning bg-surface-2 px-3 py-2.5 text-sm">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                  <span>{state.errorMessage}</span>
                 </div>
               )}
 
               {state.status === 'budget_exhausted' && (
-                <div className="flex gap-2 justify-start">
-                  <div className="flex items-center gap-2 rounded-2xl border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                    <AlertCircle className="h-4 w-4 flex-shrink-0" />
-                    <span>{state.errorMessage}</span>
-                  </div>
+                <div className="flex items-start gap-2 rounded-md border-l-2 border-destructive text-destructive bg-surface-2 px-3 py-2.5 text-sm">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                  <span>{state.errorMessage}</span>
                 </div>
               )}
 
               {/* Handoff CTA */}
               {state.status === 'handoff' && (
-                <div className="flex flex-col gap-2 pt-2 border-t border-border">
+                <div className="mt-2 flex flex-col gap-2 border-t border-border pt-4">
                   <p className="text-sm text-muted-foreground">
                     Ready to start a project conversation? I'll pass your details to the studio.
                   </p>
                   <button
                     type="button"
                     onClick={goToContact}
-                    className="w-full rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent/90 transition-colors focus-visible:outline-none"
+                    className="flex w-full items-center justify-center gap-2 rounded-sm bg-pop-strong px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#c01560]"
                   >
                     Continue on contact form
-                    <Send className="ml-2 h-4 w-4 inline-block" />
+                    <ArrowRight className="h-4 w-4" aria-hidden />
                   </button>
                   <button
                     type="button"
                     onClick={() => setState((prev) => ({ ...prev, status: 'idle', handoffData: undefined }))}
-                    className="text-sm text-muted-foreground hover:text-foreground"
+                    className="py-1 text-sm text-muted-foreground hover:text-foreground"
                   >
                     Keep chatting instead
                   </button>
@@ -431,7 +440,7 @@ export function ChatWidget() {
 
               {/* Budget alert banner */}
               {state.budgetAlert && state.status !== 'budget_exhausted' && (
-                <div className="rounded-lg border border-warning/50 bg-warning/10 px-3 py-2 text-xs text-warning">
+                <div className="rounded-md border-l-2 border-warning bg-surface-2 px-3 py-2 text-xs text-warning">
                   Our AI budget is running low this month. The chat may become unavailable soon — use the contact form for guaranteed response.
                 </div>
               )}
@@ -440,10 +449,13 @@ export function ChatWidget() {
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-border p-4 pt-3">
+          <div className="shrink-0 border-t border-border px-4 pb-3 pt-3">
             {/* Input area */}
             {state.status !== 'handoff' && state.status !== 'budget_exhausted' && (
-              <form onSubmit={handleSubmit} className="flex gap-2">
+              <form
+                onSubmit={handleSubmit}
+                className="flex items-center gap-2 rounded-sm border border-border bg-background py-1 pl-3.5 pr-1 transition-colors focus-within:border-pop/70"
+              >
                 <input
                   type="text"
                   value={inputValue}
@@ -451,22 +463,22 @@ export function ChatWidget() {
                   placeholder="Type your message…"
                   disabled={state.status !== 'idle' || state.showPrivacyBanner}
                   maxLength={1000}
-                  className="flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
                   aria-label="Chat message"
                 />
                 <button
                   type="submit"
                   disabled={!inputValue.trim() || state.status !== 'idle' || state.showPrivacyBanner}
-                  className="rounded-lg bg-accent px-3 py-2 text-accent-foreground hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-pop-strong text-white transition-colors hover:bg-[#c01560] disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted-foreground"
                   aria-label="Send message"
                 >
-                  {state.status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                  {state.status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-4 w-4" />}
                 </button>
               </form>
             )}
 
             {/* Disclaimer */}
-            <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2.5 text-center text-[11px] leading-relaxed text-muted-foreground/80">
               AI assistant for Peyote Labs services only. Never share secrets here.
             </p>
           </div>

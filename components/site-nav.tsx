@@ -70,10 +70,8 @@ export function SiteNav() {
           <Link
             href="/contact"
             className={cn(
-              'rounded-sm border px-4 py-2 text-sm font-medium transition-colors',
-              overHero
-                ? 'ml-6 border-foreground/70 text-foreground [text-shadow:none] hover:border-foreground hover:bg-foreground hover:text-background'
-                : 'border-accent/50 text-accent hover:bg-accent hover:text-accent-foreground',
+              'rounded-sm border border-pop-strong bg-pop-strong px-4 py-2 text-sm font-medium text-white shadow-lg shadow-pop/20 transition-colors [text-shadow:none] hover:border-[#c01560] hover:bg-[#c01560]',
+              overHero && 'ml-6',
             )}
           >
             Talk to us
@@ -110,7 +108,7 @@ export function SiteNav() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded-sm border border-accent/50 px-3 py-3 text-sm font-medium text-accent"
+              className="mt-1 rounded-sm bg-pop-strong px-3 py-3 text-sm font-medium text-white hover:bg-[#c01560]"
             >
               Talk to us
             </Link>
