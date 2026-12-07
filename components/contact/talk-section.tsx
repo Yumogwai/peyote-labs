@@ -50,8 +50,19 @@ export function TalkSection({
 
           <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-sm">
             <div>
-              <dt className="text-foreground/55">Founder</dt>
-              <dd className="mt-1 text-base text-foreground">{SITE.founder}</dd>
+              <dt className="text-foreground/55">Phone</dt>
+              <dd className="mt-1 text-base">
+                <a
+                  href={`tel:${SITE.phone}`}
+                  className="text-foreground transition-colors hover:text-pop"
+                >
+                  {SITE.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-foreground/55">Founders</dt>
+              <dd className="mt-1 text-base text-foreground">{SITE.founders}</dd>
             </div>
             <div>
               <dt className="text-foreground/55">Studio</dt>
