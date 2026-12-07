@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/contact/copy-button";
 import { SITE } from "@/lib/site-data";

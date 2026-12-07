@@ -6,7 +6,6 @@ const LINKS: { href: string; label: string; external?: boolean }[] = [
   ...PRODUCTS.map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: SITE.linkedin, label: "LinkedIn", external: true },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ];
