@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { LogoWordmark } from "@/components/logo";
@@ -22,6 +22,18 @@ export function SiteNav() {
 
   // Pages that open with a full-bleed painting: content starts under the bar
   const overHero = pathname === "/";
+
+  // On the home page, glide to #talk instead of jumping
+  const goTalk = (e: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (pathname !== "/") return;
+    const el = document.getElementById("talk");
+    if (!el) return;
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", "/#talk");
+  };
 
   // Same bar on every page: floats, no ground, no border, same size and insets
   return (
@@ -56,6 +68,7 @@ export function SiteNav() {
             })}
             <Link
               href="/#talk"
+              onClick={goTalk}
               className="ml-6 rounded-sm border border-pop-strong bg-pop-strong px-4 py-2 text-sm font-medium text-white shadow-lg shadow-pop/20 transition-colors [text-shadow:none] hover:border-[#c01560] hover:bg-[#c01560]"
             >
               Talk to us
@@ -88,7 +101,7 @@ export function SiteNav() {
               ))}
               <Link
                 href="/#talk"
-                onClick={() => setOpen(false)}
+                onClick={goTalk}
                 className="mt-1 rounded-sm bg-pop-strong px-3 py-3 text-sm font-medium text-white hover:bg-[#c01560]"
               >
                 Talk to us

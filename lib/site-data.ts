@@ -4,7 +4,9 @@ export const SITE = {
   email: 'hello@peyotelabs.com',
   linkedin: 'https://www.linkedin.com/company/peyote-labs-software-company/',
   location: 'Kraków',
-  founder: 'Andrii Kuratov',
+  founders: 'Andrii & Bohdan',
+  phone: '+48792221846',
+  phoneDisplay: '+48 792 221 846',
 }
 
 export type ServiceFaq = { q: string; a: string }
