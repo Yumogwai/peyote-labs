@@ -76,13 +76,13 @@ export function HeroParallax() {
 
       <div
         data-depth="-24"
-        className="absolute -left-[4%] top-[18%] w-[46vw] will-change-transform md:left-[13%] md:top-[15%] md:w-[min(28vw,440px)]"
+        className="absolute -left-[3%] top-[26%] w-[50vw] will-change-transform md:top-[24%] md:w-[min(50vw,860px)]"
       >
         <Image
           src="/hero/hand.webp"
           alt=""
-          width={760}
-          height={755}
+          width={1017}
+          height={684}
           priority
           className="hero-bob h-auto w-full [animation-delay:-2s] [animation-duration:7s]"
         />
