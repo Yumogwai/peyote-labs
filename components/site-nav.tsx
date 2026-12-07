@@ -21,8 +21,8 @@ export function SiteNav() {
     setOpen(false)
   }, [pathname])
 
-  // Home: the bar floats over the painted hero, no ground and no border
-  const overHero = pathname === '/'
+  // Home and contact: the bar floats over the painted hero, no ground and no border
+  const overHero = pathname === '/' || pathname === '/contact'
 
   return (
     <header

@@ -220,7 +220,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-1 inline-flex items-center justify-center rounded-sm bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-2 disabled:opacity-60"
+        className="mt-1 inline-flex items-center justify-center rounded-sm bg-pop-strong px-5 py-3 text-sm font-medium text-white shadow-lg shadow-pop/20 transition-colors hover:bg-[#c01560] disabled:opacity-60"
       >
         {sending ? 'Sending…' : 'Send to Peyote Labs'}
       </button>
