@@ -5,11 +5,11 @@ describe('buildChatKnowledge', () => {
   it('includes every approved Peyote Labs service and product link', () => {
     const knowledge = buildChatKnowledge()
 
-    expect(knowledge).toContain('Website design & build')
-    expect(knowledge).toContain('SEO & SEO automation')
-    expect(knowledge).toContain('Marketing audit')
-    expect(knowledge).toContain('Creative generation')
-    expect(knowledge).toContain('Advertising')
+    expect(knowledge).toContain('Websites')
+    expect(knowledge).toContain('Mobile apps')
+    expect(knowledge).toContain('Automation')
+    expect(knowledge).toContain('Internal systems')
+    expect(knowledge).toContain('Design')
     expect(knowledge).toContain('https://job-command.com')
     expect(knowledge).toContain('https://wellfitcv.com')
   })

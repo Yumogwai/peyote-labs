@@ -41,7 +41,7 @@ const plainText = z
 export const chatReplySchema = z.object({
   answer: plainText,
   detectedNeed: z
-    .enum(['Website', 'SEO', 'Audit', 'Creatives', 'Ads', 'Product partnership', 'Other'])
+    .enum(['Website', 'Mobile app', 'Automation', 'Internal system', 'Design', 'New product', 'Other'])
     .nullable(),
   shouldHandoff: z.boolean(),
   handoffSummary: z

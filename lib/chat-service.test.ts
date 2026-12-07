@@ -6,7 +6,7 @@ describe('chatReplySchema', () => {
   it('validates a correct reply structure', () => {
     const validReply = {
       answer: 'A marketing audit is a good first step.',
-      detectedNeed: 'Audit',
+      detectedNeed: 'Automation',
       shouldHandoff: true,
       handoffSummary: 'Visitor wants a funnel and tracking review.',
     }
@@ -15,7 +15,7 @@ describe('chatReplySchema', () => {
     expect(parsed.success).toBe(true)
     if (parsed.success) {
       expect(parsed.data.answer).toContain('marketing audit')
-      expect(parsed.data.detectedNeed).toBe('Audit')
+      expect(parsed.data.detectedNeed).toBe('Automation')
       expect(parsed.data.shouldHandoff).toBe(true)
     }
   })
