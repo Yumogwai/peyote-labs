@@ -1,42 +1,44 @@
-import { PrimaryCta, TextLink } from '@/components/primitives'
-import { MineralBackdrop } from '@/components/mineral-backdrop'
+import Link from 'next/link'
+import { HeroParallax } from '@/components/home/hero-parallax'
+
+const SECTIONS = [
+  { n: 'I', label: 'JobCommand', href: '/products/jobcommand' },
+  { n: 'II', label: 'WellFitCV', href: '/products/wellfitcv' },
+  { n: 'III', label: 'Services', href: '/services' },
+  { n: 'IV', label: 'About', href: '/about' },
+  { n: 'V', label: 'Contact', href: '/contact' },
+]
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <MineralBackdrop density="hero" />
+    <section className="relative isolate flex min-h-[640px] overflow-hidden h-[calc(100svh-4rem)]">
+      <HeroParallax />
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-background"
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-24 sm:px-8 sm:pb-32 sm:pt-32">
-        <div className="flex flex-col items-start">
-          <h1
-            className="max-w-3xl font-display text-4xl font-medium leading-[1.12] text-balance sm:text-6xl"
-          >
-            Our products are already live.
-            <br />
-            <span className="italic">Client work is the same job.</span>
-          </h1>
-
-          <p
-            className="animate-rise mt-6 max-w-xl text-pretty leading-relaxed text-muted-foreground sm:text-lg"
-            style={{ animationDelay: '180ms' }}
-          >
-            Two people in Warsaw. JobCommand and WellFitCV have real users. For companies we
-            do websites, SEO, creatives and ads.
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-28 sm:px-8 md:flex-row md:items-end md:justify-between md:px-[4.5vw] md:pb-[max(7vh,7.5rem)] [text-shadow:0_2px_24px_rgba(18,15,12,.5)]">
+        <div className="animate-rise">
+          <p className="mb-4 text-sm font-medium text-foreground/85">
+            Peyote Labs — two people in Warsaw
           </p>
-
-          <div
-            className="animate-rise mt-9 flex flex-wrap items-center gap-6"
-            style={{ animationDelay: '270ms' }}
-          >
-            <PrimaryCta href="/contact">Write to us</PrimaryCta>
-            <TextLink href="/products">See the products</TextLink>
-          </div>
+          <h1 className="font-display text-[clamp(2.75rem,6vw,6.25rem)] font-normal leading-[0.95] tracking-[-0.02em] text-foreground">
+            Our products are live.
+            <br />
+            <span className="italic text-pop">Client work is the same job.</span>
+          </h1>
         </div>
+
+        <nav
+          aria-label="Sections"
+          className="animate-rise grid w-fit shrink-0 grid-cols-[auto_auto] items-baseline gap-x-7 gap-y-1.5 [animation-delay:180ms]"
+        >
+          {SECTIONS.map((s) => (
+            <Link key={s.href} href={s.href} className="group col-span-2 grid grid-cols-subgrid items-baseline rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pop">
+              <span className="text-center font-display text-base text-foreground/75">{s.n}</span>
+              <span className="text-[clamp(1.375rem,2.1vw,2rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-pop group-focus-visible:text-pop">
+                {s.label}
+              </span>
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   )

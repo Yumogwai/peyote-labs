@@ -15,6 +15,7 @@
   --color-muted-foreground: var(--muted);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
+  --color-pop: var(--pop);
   --color-accent-foreground: var(--bg);
   --color-primary: var(--accent);
   --color-primary-foreground: var(--bg);
@@ -45,6 +46,8 @@
   --muted: #9d9385;
   --accent: #d4a07c;
   --accent-2: #c07d52;
+  /* Peyote bloom — hero pop accent */
+  --pop: #ff2d8a;
 }
 
 @layer base {
@@ -132,8 +135,26 @@
   animation: mineral-gleam 16s ease-in-out infinite alternate;
 }
 
+/* Hero layers float gently */
+@keyframes hero-bob {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -1.5deg;
+  }
+  50% {
+    translate: 0 -14px;
+    rotate: 1.5deg;
+  }
+}
+
+.hero-bob {
+  animation: hero-bob 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
+  .hero-bob,
   .mineral-gleam {
     animation: none !important;
     opacity: 1;
