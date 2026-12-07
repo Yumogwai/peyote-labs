@@ -81,29 +81,9 @@
     font-family: var(--font-display);
     font-feature-settings: 'kern', 'liga', 'onum';
   }
-  /* Sandstone dust — warmer than film grain */
+  /* Film grain */
   .grain-overlay {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Sun catching a cut stone */
-  .mineral-wash {
-    background:
-      radial-gradient(ellipse 75% 55% at 82% 6%, rgba(212, 160, 124, 0.22) 0%, transparent 58%),
-      radial-gradient(ellipse 55% 45% at 8% 92%, rgba(72, 52, 36, 0.45) 0%, transparent 62%);
-  }
-  /* Sedimentary strata */
-  .mineral-strata {
-    background-image: repeating-linear-gradient(
-      -8deg,
-      transparent 0,
-      transparent 61px,
-      rgba(232, 214, 180, 0.04) 61px,
-      rgba(232, 214, 180, 0.04) 62px,
-      transparent 62px,
-      transparent 117px,
-      rgba(120, 92, 64, 0.05) 117px,
-      rgba(120, 92, 64, 0.05) 120px
-    );
   }
 }
 
@@ -121,23 +101,6 @@
 .animate-rise {
   opacity: 0;
   animation: rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes mineral-gleam {
-  0% {
-    transform: translate(-18px, -18px);
-    opacity: 0.35;
-  }
-  100% {
-    transform: translate(18px, 18px);
-    opacity: 0.7;
-  }
-}
-
-.mineral-gleam {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mineral-gleam 16s ease-in-out infinite alternate;
 }
 
 /* Hero layers float gently */
@@ -159,8 +122,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
-  .hero-bob,
-  .mineral-gleam {
+  .hero-bob {
     animation: none !important;
     opacity: 1;
     transform: none;

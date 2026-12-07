@@ -90,10 +90,10 @@ const BUILD = [
 
 export function WhatWeBuild() {
   return (
-    <section className="relative overflow-hidden border-y border-foreground/10 bg-surface/30 py-24 sm:py-32">
+    <section className="relative overflow-hidden border-y border-foreground/10 py-24 sm:py-32">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_90%_0%,rgba(212,160,124,.12),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_92%_0%,rgba(255,45,138,.09),transparent_70%)]"
       />
       <div className={`relative ${WRAP}`}>
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
