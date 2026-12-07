@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peyote Labs — Hero preview (not deployed)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #f1e9dc; --pink: #ff2d8a; --line: rgba(241,233,220,.55); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #120f0c; overflow: hidden; }
+  .stage { position: relative; height: 100vh; overflow: hidden; }
+  /* background stays put */
+  .bg { position: absolute; inset: 0; background: url(bg.png) center/cover no-repeat; }
+  .bg::after { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(18,15,12,.55)); }
+  .layer { position: absolute; will-change: transform; pointer-events: none; }
+  .layer img { display: block; width: 100%; height: auto; }
+  .cactus { width: min(30vw, 460px); left: 58%; top: 14%; }
+  .cactus img { animation: bob 6s ease-in-out infinite; filter: drop-shadow(0 40px 40px rgba(40,20,10,.35)); }
+  .hand { width: min(30vw, 470px); left: 6%; top: 34%; }
+  .hand img { animation: bob 7s ease-in-out -2s infinite; transform-origin: 10% 90%; }
+  @keyframes bob { 0%,100% { translate: 0 0; rotate: -1.5deg } 50% { translate: 0 -14px; rotate: 1.5deg } }
+  .spore { position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: radial-gradient(circle, #ffd9ec, rgba(255,45,138,0) 70%); }
+  .card { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(400px, 80vw);
+    padding: 26px 26px 30px; border: 1px solid var(--line); color: var(--ink); z-index: 5;
+    font-family: 'Inter Tight', sans-serif; }
+  .card h1 { font-weight: 600; font-size: 40px; line-height: .98; letter-spacing: -.03em; }
+  .card h1 i { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; color: var(--pink); }
+  .card p { margin-top: 56px; font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1.05; }
+  .card ol { list-style: none; padding: 0; margin-top: 22px; font-weight: 600; font-size: 19px; line-height: 1.05; }
+  .card li { display: flex; justify-content: space-between; }
+  .card li span { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 14px; opacity: .8; }
+  @media (prefers-reduced-motion: reduce) { .layer img { animation: none } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bg"></div>
+  <div class="layer hand" data-depth="-28"><img src="hand.png" alt=""></div>
+  <div class="layer cactus" data-depth="46"><img src="cactus.png" alt=""></div>
+  <div class="card">
+    <h1>Peyote<br>Labs<br><i>Studio</i></h1>
+    <p>Products that grow in the desert.<br>Built by a small studio.</p>
+    <ol>
+      <li>JobCommand <span>I</span></li>
+      <li>WellFitCV <span>II</span></li>
+      <li>Services <span>III</span></li>
+    </ol>
+  </div>
+</div>
+<script>
+  const stage = document.getElementById('stage')
+  // drifting pollen spores, each with its own depth
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('div')
+    s.className = 'layer spore'
+    s.dataset.depth = (Math.random() * 60 + 10) * (Math.random() < .5 ? -1 : 1)
+    s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'
+    const k = Math.random() * 2 + .6; s.style.scale = k
+    stage.appendChild(s)
+  }
+  const layers = [...document.querySelectorAll('[data-depth]')]
+  let tx = 0, ty = 0, x = 0, y = 0
+  addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5 })
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  ;(function tick() {
+    x += (tx - x) * .07; y += (ty - y) * .07   // eased follow, background never moves
+    if (!reduce) for (const l of layers) {
+      const d = +l.dataset.depth
+      l.style.transform = `translate3d(${x * d}px, ${y * d}px, 0) rotate(${x * d * .06}deg)`
+    }
+    requestAnimationFrame(tick)
+  })()
+</script>
+</body>
+</html>
