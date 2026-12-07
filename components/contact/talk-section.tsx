@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/contact/copy-button";
+import { TalkScene } from "@/components/contact/talk-scene";
 import { SITE } from "@/lib/site-data";
 
 /**
@@ -19,13 +19,7 @@ export function TalkSection({
       id={id}
       className="relative isolate flex min-h-svh overflow-hidden scroll-mt-0"
     >
-      <Image
-        src="/hero/contact.webp"
-        alt=""
-        fill
-        sizes="100vw"
-        className="-z-10 object-cover object-[70%_center]"
-      />
+      <TalkScene />
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,15,12,.9)_0%,rgba(18,15,12,.72)_40%,transparent_66%)] max-lg:bg-[linear-gradient(180deg,rgba(18,15,12,.55),rgba(18,15,12,.9)_45%)]"

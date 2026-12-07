@@ -10,7 +10,7 @@ const PLATES = [
     n: 'I',
     eyebrow: 'Services',
     title: 'We build and grow digital systems for businesses.',
-    body: 'Websites, SEO, audits, creative, and paid — the same craft we put into our own products, applied to your growth.',
+    body: 'Websites, mobile apps, automation, internal systems and design — built by the same two people from first sketch to launch.',
     cta: 'Explore services',
     href: '/services',
     art: { src: '/hero/tools.webp', w: 520, h: 651, cls: 'right-[-4%] bottom-[-10%] w-[44%] rotate-[8deg]' },

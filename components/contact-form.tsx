@@ -9,11 +9,11 @@ import { sanitizeHandoffText } from "@/lib/chat-security";
 
 const NEEDS = [
   "Website",
-  "SEO",
-  "Audit",
-  "Creatives",
-  "Ads",
-  "Product partnership",
+  "Mobile app",
+  "Automation",
+  "Internal system",
+  "Design",
+  "New product",
   "Other",
 ];
 

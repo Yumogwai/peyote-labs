@@ -34,10 +34,10 @@ function Heading({
 
 const DO = [
   { n: 'I', name: 'Websites', line: 'Fast, sharp sites that sell — design, build, SEO.', href: '/services/websites' },
-  { n: 'II', name: 'Mobile apps', line: 'iOS and Android apps, from prototype to the stores.', href: '/services' },
-  { n: 'III', name: 'Automation', line: 'AI agents and workflows that take repetitive work off your team.', href: '/services' },
-  { n: 'IV', name: 'Internal systems', line: 'CRMs, dashboards and back-office tools shaped to how you work.', href: '/services' },
-  { n: 'V', name: 'Design', line: 'Brand, UI and creative — the look that makes it all feel like one thing.', href: '/services' },
+  { n: 'II', name: 'Mobile apps', line: 'iOS and Android apps, from prototype to the stores.', href: '/services/mobile-apps' },
+  { n: 'III', name: 'Automation', line: 'AI agents and workflows that take repetitive work off your team.', href: '/services/automation' },
+  { n: 'IV', name: 'Internal systems', line: 'CRMs, dashboards and back-office tools shaped to how you work.', href: '/services/internal-systems' },
+  { n: 'V', name: 'Design', line: 'Brand, UI and creative — the look that makes it all feel like one thing.', href: '/services/design' },
 ]
 
 export function WhatWeDo() {
