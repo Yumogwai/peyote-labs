@@ -1,10 +1,11 @@
 import { ImageResponse } from 'next/og'
 import { brand } from '@/lib/brand'
+import { CACTUS } from '@/lib/cactus-mark'
 
 export const size = { width: 32, height: 32 }
 export const contentType = 'image/png'
 
-/** Favicon — simplified crystal mark from LogoMark, readable at 32px. */
+/** Favicon — peyote mark from LogoMark, readable at 32px. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -20,25 +21,19 @@ export default function Icon() {
           border: `1px solid ${brand.border}`,
         }}
       >
-        <svg width="22" height="22" viewBox="0 0 48 48">
-          <defs>
-            <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor={brand.accentLight} />
-              <stop offset="1" stopColor={brand.accentDeep} />
-            </linearGradient>
-          </defs>
-          <g
-            fill="none"
-            stroke="url(#edge)"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-          >
-            <path d="M24 9 L37 17 L37 31 L24 39 L11 31 L11 17 Z" />
-            <path d="M24 9 L24 24 M11 17 L24 24 L37 17 M11 31 L24 24 L37 31" strokeWidth="1.6" />
-            <path d="M24 24 L24 39" strokeWidth="1.6" />
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <ellipse cx="12" cy="2.4" rx="4.4" ry="1.15" stroke={CACTUS.gold} strokeWidth="1.4" />
+          <g stroke={brand.text} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d={CACTUS.body} />
+            <path d={CACTUS.ribs} opacity="0.6" />
           </g>
-          <circle cx="24" cy="24" r="2.2" fill={brand.accent} />
+          {CACTUS.tufts.map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="0.75" fill={brand.text} />
+          ))}
+          {CACTUS.petals.map((r) => (
+            <ellipse key={r} cx="12" cy="6.3" rx="1.5" ry="2.9" fill={CACTUS.pop} transform={`rotate(${r} 12 9)`} />
+          ))}
+          <circle cx="12" cy="8.9" r="1.1" fill={CACTUS.gold} />
         </svg>
       </div>
     ),

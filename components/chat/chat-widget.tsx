@@ -1,8 +1,10 @@
 'use client'
 
-import { MessageCircle, X, Send, Loader2, AlertCircle, Check } from 'lucide-react'
+import { X, Send, Loader2, AlertCircle, Check } from 'lucide-react'
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { usePathname } from 'next/navigation'
 import { saveChatHandoff } from '@/lib/chat-handoff'
+import { CactusIcon } from '@/components/chat/cactus-icon'
 
 const SUGGESTIONS = [
   'I need more qualified leads',
@@ -32,6 +34,46 @@ interface ChatState {
 
 const STORAGE_KEY = 'peyote_chat_privacy_accepted'
 
+/** On the home page the launcher waits until half the hero has scrolled away. */
+function useLauncherVisible() {
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+  const [scrolledPast, setScrolledPast] = useState(false)
+
+  useEffect(() => {
+    if (!isHome) return
+    const check = () => setScrolledPast(window.scrollY > window.innerHeight * 0.5)
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [isHome])
+
+  return !isHome || scrolledPast
+}
+
+function Launcher({ open, onClick }: { open: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group inline-flex items-center gap-2.5 rounded-sm border px-4 py-2.5 text-sm font-medium shadow-lg shadow-black/30 backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pop ${
+        open
+          ? 'border-foreground bg-foreground text-background'
+          : 'border-foreground/60 bg-background/55 text-foreground hover:border-foreground hover:bg-foreground hover:text-background'
+      }`}
+      aria-label="Ask Peyote Labs"
+      aria-expanded={open}
+    >
+      <CactusIcon className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-6" />
+      Ask Peyote Labs
+    </button>
+  )
+}
+
 export function ChatWidget() {
   const [open, setOpen] = useState(false)
   const [state, setState] = useState<ChatState>({
@@ -45,6 +87,7 @@ export function ChatWidget() {
   const messagesScrollRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLElement>(null)
   const isFirstOpen = useRef(true)
+  const launcherVisible = useLauncherVisible()
 
   // Load privacy acceptance from localStorage
   useEffect(() => {
@@ -227,17 +270,14 @@ export function ChatWidget() {
   if (!open && state.messages.length === 0) {
     // Show only launcher when closed and no history
     return (
-      <div className="fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7" onKeyDown={handleKeyDown}>
-        <button
-          type="button"
-          onClick={toggleChat}
-          className="inline-flex items-center gap-2 rounded-full border border-accent/50 bg-background px-4 py-3 text-sm font-medium text-accent shadow-lg shadow-black/25 transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none"
-          aria-label="Ask Peyote Labs"
-          aria-expanded="false"
-        >
-          <MessageCircle className="h-4 w-4" />
-          Ask Peyote Labs
-        </button>
+      <div
+        className={`fixed bottom-5 right-5 z-50 transition-all duration-500 ease-out sm:bottom-7 sm:right-7 ${
+          launcherVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+        }`}
+        inert={!launcherVisible}
+        onKeyDown={handleKeyDown}
+      >
+        <Launcher open={false} onClick={toggleChat} />
       </div>
     )
   }
@@ -433,20 +473,7 @@ export function ChatWidget() {
         </section>
       )}
 
-      <button
-        type="button"
-        onClick={toggleChat}
-        className={`inline-flex items-center gap-2 rounded-full border border-accent/50 px-4 py-3 text-sm font-medium shadow-lg shadow-black/25 transition-colors focus-visible:outline-none ${
-          open
-            ? 'bg-accent text-accent-foreground'
-            : 'bg-background text-accent hover:bg-accent hover:text-accent-foreground'
-        }`}
-        aria-label="Ask Peyote Labs"
-        aria-expanded={open}
-      >
-        <MessageCircle className="h-4 w-4" />
-        Ask Peyote Labs
-      </button>
+      <Launcher open={open} onClick={toggleChat} />
     </div>
   )
 }

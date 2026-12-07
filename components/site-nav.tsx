@@ -42,7 +42,7 @@ export function SiteNav() {
         <Link
           href="/"
           aria-label="Peyote Labs home"
-          className={cn('shrink-0', overHero && '[&_.italic]:text-foreground/80')}
+          className={cn('shrink-0', overHero && '[&_.italic]:text-foreground')}
         >
           <LogoWordmark />
         </Link>
