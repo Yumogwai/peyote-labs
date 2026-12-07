@@ -70,10 +70,10 @@ function Plate({ plate, index }: { plate: (typeof PLATES)[number]; index: number
         shown ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
       }`}
     >
-      {/* warm light from the painting above */}
+      {/* peyote-bloom glow from the corner */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(212,160,124,.16),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(255,45,138,.1),transparent_70%)]"
       />
 
       <div className="relative flex items-baseline gap-3">
