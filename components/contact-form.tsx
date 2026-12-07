@@ -65,7 +65,7 @@ export function ContactForm() {
       );
     }
     if (handoffNeed || handoffContext) {
-      window.history.replaceState({}, "", "/contact");
+      window.history.replaceState({}, "", "/#talk");
     }
   }, []);
 

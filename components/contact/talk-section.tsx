@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site-data";
 
 /**
  * "Talk to us" in one screen: painted scene on the right, heading, contacts and
- * the form on the left. Used as the contact page and as the home page finale.
+ * the form on the left. Home page finale (#talk); /contact redirects here.
  */
 export function TalkSection({
   as: Heading = "h2",

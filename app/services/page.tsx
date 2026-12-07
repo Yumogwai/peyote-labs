@@ -18,7 +18,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Five crafts, one studio."
         intro="Websites, mobile apps, automation, internal systems and design — built by the same two people from first sketch to launch. Pick one, or tell us the problem and we will suggest where to start."
-        cta={<PrimaryCta href="/contact">Talk to the studio</PrimaryCta>}
+        cta={<PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>}
       />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -54,7 +54,7 @@ export default function ServicesPage() {
               building first — and say so if the answer is not software.
             </p>
           </div>
-          <PrimaryCta href="/contact">Talk to the studio</PrimaryCta>
+          <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
         </div>
       </section>
     </>

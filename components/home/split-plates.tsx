@@ -21,7 +21,7 @@ const PLATES = [
     title: 'We build products from idea to launch.',
     body: 'SaaS platforms, mobile apps, AI assistants and agents, dashboards, CRMs and booking tools, marketplaces, browser extensions — designed, built and shipped by the same two people.',
     cta: 'Start a product',
-    href: '/contact',
+    href: '/#talk',
     art: { src: '/hero/monitor.webp', w: 520, h: 860, cls: 'right-[2%] bottom-[-16%] w-[34%] -rotate-[4deg]' },
   },
 ]

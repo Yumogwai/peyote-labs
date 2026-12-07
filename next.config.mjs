@@ -9,6 +9,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Contact lives as the last section of the landing page.
+      { source: '/contact', destination: '/#talk', permanent: true },
       // Collapse apex → www in one hop when the request hits this app.
       {
         source: '/:path*',

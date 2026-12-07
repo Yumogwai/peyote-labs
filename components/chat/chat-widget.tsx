@@ -276,7 +276,7 @@ export function ChatWidget() {
         summary: state.handoffData.summary,
       })
     }
-    window.location.href = '/contact?from=chat'
+    window.location.href = '/?from=chat#talk'
   }
 
   // Close chat

@@ -128,7 +128,7 @@ export function WhatWeBuild() {
 
         <Reveal className="mt-10">
           <Link
-            href="/contact"
+            href="/#talk"
             className="group inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-pop"
           >
             Something else in mind? Tell us

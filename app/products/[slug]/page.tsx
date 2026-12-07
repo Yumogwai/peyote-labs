@@ -73,7 +73,7 @@ export default async function ProductDetailPage({
                 <PrimaryCta href={product.url} external>
                   Open {product.name}
                 </PrimaryCta>
-                <TextLink href="/contact">Work with Peyote Labs</TextLink>
+                <TextLink href="/#talk">Work with Peyote Labs</TextLink>
               </div>
             </div>
             <Mock />
@@ -102,7 +102,7 @@ export default async function ProductDetailPage({
               have in mind.
             </p>
           </div>
-          <PrimaryCta href="/contact">Work with Peyote Labs</PrimaryCta>
+          <PrimaryCta href="/#talk">Work with Peyote Labs</PrimaryCta>
         </div>
       </section>
     </>
