@@ -9,12 +9,16 @@ const H = 864;
 /** Horizontal focus of the cover crop (same as the old object-[70%_center]). */
 const FOCUS_X = 0.7;
 
+/** Neck point the head turns around, in painting pixels. */
+const NECK_X = 1265;
+const NECK_Y = 330;
+
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /**
  * Painted backdrop for "Talk to us", split into layers: the cherub rides the
- * scroll (down as you scroll down, back up as you scroll up), the woman lifts her head toward it while
- * the pointer moves and goes back to her phone when it rests. Touch: cherub only.
+ * scroll (down as you scroll down, back up as you scroll up), the woman's head follows the
+ * cursor: toward the cherub she looks up, toward her phone she looks down. Touch: cherub only.
  */
 export function TalkScene() {
   const root = useRef<HTMLDivElement>(null);
@@ -55,25 +59,37 @@ export function TalkScene() {
     let ty = 0;
     let x = 0;
     let y = 0;
-    let lookTarget = 0;
+    let px = -1;
+    let py = -1;
     let look = 0;
     let away = 1;
-    let rest = 0;
     let frame = 0;
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      tx = e.clientX / innerWidth - 0.5;
-      ty = e.clientY / innerHeight - 0.5;
-      lookTarget = 1;
-      clearTimeout(rest);
-      rest = window.setTimeout(() => (lookTarget = 0), 1400);
+      px = e.clientX;
+      py = e.clientY;
+      tx = px / innerWidth - 0.5;
+      ty = py / innerHeight - 0.5;
+    };
+
+    // Head follows the cursor: aim at her phone and it stays down, aim at the
+    // cherub (up and left of her) and she lifts it. Angles from the neck, in
+    // painting space: phone ~167deg, cherub ~208deg (screen y points down).
+    const lookAt = () => {
+      if (px < 0) return 0;
+      const r = st.getBoundingClientRect();
+      const nx = r.left + (NECK_X / W) * r.width;
+      const ny = r.top + (NECK_Y / H) * r.height;
+      const a = ((Math.atan2(py - ny, px - nx) * 180) / Math.PI + 360) % 360;
+      if (a < 90) return -0.25; // cursor right of her and below: back to the phone
+      return clamp((a - 167) / 41, -0.25, 1.15);
     };
 
     const tick = () => {
       x += (tx - x) * 0.07;
       y += (ty - y) * 0.07;
-      look += (lookTarget - look) * 0.05;
+      look += (lookAt() - look) * 0.08;
 
       // Tied straight to scroll, both ways: 1 while the section's top is at the
       // bottom of the screen (cherub high, over the section above), 0 once it
@@ -83,7 +99,7 @@ export function TalkScene() {
       away += (target - away) * 0.12;
       const d = reduced ? 10 : 26;
       ch.style.transform = `translate3d(${x * d - away * sw * 0.05}px, ${y * d - away * sh * 0.5}px, 0) rotate(${x * d * 0.06 - away * 9}deg)`;
-      hd.style.transform = `rotate(${look * (reduced ? 3 : 6)}deg)`;
+      hd.style.transform = `rotate(${look * (reduced ? 4 : 8)}deg)`;
       frame = requestAnimationFrame(tick);
     };
 
@@ -92,7 +108,6 @@ export function TalkScene() {
     return () => {
       removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
-      clearTimeout(rest);
       ro.disconnect();
     };
   }, []);
