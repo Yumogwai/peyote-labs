@@ -29,7 +29,7 @@ export function SiteNav() {
       className={cn(
         'top-0 z-50',
         overHero
-          ? 'absolute inset-x-0 [text-shadow:0_1px_16px_rgba(18,15,12,.55)]'
+          ? 'fixed inset-x-0 [text-shadow:0_1px_16px_rgba(18,15,12,.55)]'
           : 'sticky border-b border-border bg-background/95',
       )}
     >
