@@ -20,7 +20,7 @@ const SPORES = Array.from({ length: 24 }, (_, i) => {
 
 /**
  * Painted desert stays still; the cactus follows the pointer, the hand moves the
- * other way, spores drift at their own depths. Off for touch and reduced motion.
+ * other way, spores drift at their own depths. Ignores touch; quieter with reduced motion.
  */
 export function HeroParallax() {
   const root = useRef<HTMLDivElement>(null)
@@ -28,8 +28,8 @@ export function HeroParallax() {
   useEffect(() => {
     const el = root.current
     if (!el) return
-    if (!matchMedia('(pointer: fine)').matches) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // pointer-driven and small; with reduced motion it stays, just quieter
+    const gain = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.4 : 1
 
     const layers = [...el.querySelectorAll<HTMLElement>('[data-depth]')]
     let tx = 0
@@ -39,6 +39,7 @@ export function HeroParallax() {
     let frame = 0
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return
       tx = e.clientX / innerWidth - 0.5
       ty = e.clientY / innerHeight - 0.5
     }
@@ -46,7 +47,7 @@ export function HeroParallax() {
       x += (tx - x) * 0.07
       y += (ty - y) * 0.07
       for (const l of layers) {
-        const d = Number(l.dataset.depth)
+        const d = Number(l.dataset.depth) * gain
         l.style.transform = `translate3d(${x * d}px, ${y * d}px, 0) rotate(${x * d * 0.06}deg)`
       }
       frame = requestAnimationFrame(tick)
@@ -74,7 +75,7 @@ export function HeroParallax() {
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-background/80" />
 
       <div
-        data-depth="-28"
+        data-depth="-24"
         className="absolute -left-[4%] top-[18%] w-[46vw] will-change-transform md:left-[13%] md:top-[25%] md:w-[min(28vw,440px)]"
       >
         <Image
@@ -88,7 +89,7 @@ export function HeroParallax() {
       </div>
 
       <div
-        data-depth="46"
+        data-depth="38"
         className="absolute left-[44%] top-[6%] w-[46vw] will-change-transform md:left-[47%] md:top-[8%] md:w-[min(28vw,430px)]"
       >
         <Image

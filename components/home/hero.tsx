@@ -11,7 +11,7 @@ const SECTIONS = [
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[640px] overflow-hidden h-[calc(100svh-4rem)]">
+    <section className="relative isolate flex min-h-[640px] overflow-hidden h-svh">
       <HeroParallax />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-28 sm:px-8 md:flex-row md:items-end md:justify-between md:px-[4.5vw] md:pb-[max(7vh,7.5rem)] [text-shadow:0_2px_24px_rgba(18,15,12,.5)]">
