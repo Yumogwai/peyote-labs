@@ -17,7 +17,7 @@ export function TalkSection({
   return (
     <section
       id={id}
-      className="relative isolate flex min-h-svh overflow-hidden scroll-mt-0"
+      className="relative isolate flex min-h-svh overflow-x-clip scroll-mt-0"
     >
       <TalkScene />
       <div

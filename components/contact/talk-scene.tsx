@@ -20,15 +20,17 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3;
 export function TalkScene() {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const sky = useRef<HTMLDivElement>(null);
   const cherub = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current;
     const st = stage.current;
+    const sk = sky.current;
     const ch = cherub.current;
     const hd = head.current;
-    if (!el || !st || !ch || !hd) return;
+    if (!el || !st || !sk || !ch || !hd) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // object-cover by hand, so the layers share one coordinate space
@@ -39,10 +41,12 @@ export function TalkScene() {
       const s = Math.max(width / W, height / H);
       sw = W * s;
       sh = H * s;
-      st.style.width = `${sw}px`;
-      st.style.height = `${sh}px`;
-      st.style.left = `${(width - sw) * FOCUS_X}px`;
-      st.style.top = `${(height - sh) / 2}px`;
+      for (const s of [st, sk]) {
+        s.style.width = `${sw}px`;
+        s.style.height = `${sh}px`;
+        s.style.left = `${(width - sw) * FOCUS_X}px`;
+        s.style.top = `${(height - sh) / 2}px`;
+      }
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -71,12 +75,15 @@ export function TalkScene() {
       y += (ty - y) * 0.07;
       look += (lookTarget - look) * 0.05;
 
-      // 0 when the section's top enters at the bottom, 1 once it is near the top
+      // 0 when the section's top enters at the bottom, 1 once it is near the top;
+      // until then the cherub hangs higher, over the section above
       const top = el.getBoundingClientRect().top;
-      const p = reduced ? 1 : easeOut(clamp((innerHeight - top) / (innerHeight * 0.85)));
+      const p = reduced
+        ? 1
+        : easeOut(clamp((innerHeight - top) / (innerHeight * 0.9)));
       const away = 1 - p;
       const d = reduced ? 10 : 26;
-      ch.style.transform = `translate3d(${x * d - away * sw * 0.04}px, ${y * d - away * sh * 0.26}px, 0) rotate(${x * d * 0.06 - away * 9}deg)`;
+      ch.style.transform = `translate3d(${x * d - away * sw * 0.05}px, ${y * d - away * sh * 0.5}px, 0) rotate(${x * d * 0.06 - away * 9}deg)`;
       hd.style.transform = `rotate(${look * (reduced ? 3 : 6)}deg)`;
       frame = requestAnimationFrame(tick);
     };
@@ -95,41 +102,61 @@ export function TalkScene() {
     <div
       ref={root}
       aria-hidden
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none absolute inset-0"
     >
-      <div ref={stage} className="absolute">
-        <Image src="/hero/talk/bg.webp" alt="" fill sizes="100vw" className="object-fill" />
-
-        {/* head + hair, pivoting at the neck */}
-        <div
-          ref={head}
-          className="absolute will-change-transform"
-          style={{
-            left: `${(1162 / W) * 100}%`,
-            top: `${(91 / H) * 100}%`,
-            width: `${(226 / W) * 100}%`,
-            transformOrigin: "45.6% 96.8%",
-          }}
-        >
-          <Image src="/hero/talk/head.webp" alt="" width={226} height={247} className="h-auto w-full" />
-        </div>
-
-        <div
-          ref={cherub}
-          className="absolute will-change-transform"
-          style={{
-            left: `${(728 / W) * 100}%`,
-            top: `${(5 / H) * 100}%`,
-            width: `${(393 / W) * 100}%`,
-          }}
-        >
+      {/* painting, clipped to the section */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div ref={stage} className="absolute">
           <Image
-            src="/hero/talk/cherub.webp"
+            src="/hero/talk/bg.webp"
             alt=""
-            width={393}
-            height={297}
-            className="hero-bob h-auto w-full [animation-duration:8s]"
+            fill
+            sizes="100vw"
+            className="object-fill"
           />
+
+          {/* head + hair, pivoting at the neck */}
+          <div
+            ref={head}
+            className="absolute will-change-transform"
+            style={{
+              left: `${(1150 / W) * 100}%`,
+              top: `${(91 / H) * 100}%`,
+              width: `${(238 / W) * 100}%`,
+              transformOrigin: "48.3% 96.8%",
+            }}
+          >
+            <Image
+              src="/hero/talk/head.webp"
+              alt=""
+              width={238}
+              height={247}
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* cherub: above the section gradients, not clipped at the top, so it starts over the section above */}
+      <div className="absolute inset-0 -z-[5] overflow-x-clip max-lg:brightness-[.45]">
+        <div ref={sky} className="absolute">
+          <div
+            ref={cherub}
+            className="absolute will-change-transform"
+            style={{
+              left: `${(728 / W) * 100}%`,
+              top: `${(5 / H) * 100}%`,
+              width: `${(393 / W) * 100}%`,
+            }}
+          >
+            <Image
+              src="/hero/talk/cherub.webp"
+              alt=""
+              width={393}
+              height={297}
+              className="hero-bob h-auto w-full [animation-duration:8s]"
+            />
+          </div>
         </div>
       </div>
     </div>
