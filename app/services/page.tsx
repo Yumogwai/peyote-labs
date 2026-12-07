@@ -18,7 +18,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="We build and grow digital systems for businesses."
         intro="Five services, run with the same craft we put into our own products. Pick one, or let us diagnose where the leverage is."
-        cta={<PrimaryCta href="/contact">Talk to the studio</PrimaryCta>}
+        cta={<PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>}
       />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -54,7 +54,7 @@ export default function ServicesPage() {
               fix, and double down on.
             </p>
           </div>
-          <PrimaryCta href="/contact">Talk to the studio</PrimaryCta>
+          <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
         </div>
       </section>
     </>

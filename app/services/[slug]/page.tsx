@@ -63,7 +63,7 @@ export default async function ServiceDetailPage({
             {service.short}
           </p>
           <div className="mt-8">
-            <PrimaryCta href="/contact">Talk to the studio</PrimaryCta>
+            <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
           </div>
         </div>
       </section>
@@ -163,7 +163,7 @@ export default async function ServiceDetailPage({
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <TextLink href={`/services/${next.slug}`}>Next: {next.name}</TextLink>
-            <PrimaryCta href="/contact">Talk to the studio</PrimaryCta>
+            <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
           </div>
         </div>
       </div>

@@ -103,7 +103,7 @@ export default function AboutPage() {
               Write to the studio inbox. Replies come from the people doing the work.
             </p>
           </div>
-          <PrimaryCta href="/contact">Write to us</PrimaryCta>
+          <PrimaryCta href="/#talk">Write to us</PrimaryCta>
         </div>
       </section>
     </>
