@@ -112,10 +112,45 @@ function Plate({ plate, index }: { plate: (typeof PLATES)[number]; index: number
   )
 }
 
-/** Services and products, set as two plates that slide up over the hero painting. */
+/**
+ * Services and products as two plates. At rest they sit below the hero; as the
+ * page scrolls they slide up over its lower edge, stopping at OVERLAP.
+ */
+const OVERLAP = { desktop: 144, mobile: 64 }
+
 export function SplitPlates() {
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const wide = matchMedia('(min-width: 768px)')
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = wide.matches ? OVERLAP.desktop : OVERLAP.mobile
+      // full overlap after half a screen of scrolling
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.5)))
+      el.style.transform = `translate3d(0, ${-p * max}px, 0)`
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('resize', onScroll)
+    return () => {
+      removeEventListener('scroll', onScroll)
+      removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <section className="relative z-10 -mt-16 px-5 pb-16 sm:px-8 md:-mt-36 md:pb-24">
+    <section
+      ref={ref}
+      className="relative z-10 -mb-16 px-5 pb-16 will-change-transform sm:px-8 md:-mb-36 md:pb-24"
+    >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         {PLATES.map((p, i) => (
           <Plate key={p.href} plate={p} index={i} />
