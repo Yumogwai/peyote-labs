@@ -52,14 +52,6 @@ export function TalkSection({
               </a>
               <CopyButton value={SITE.email} label="email" />
             </div>
-            <a
-              href={SITE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-base text-foreground transition-colors hover:text-pop sm:text-lg"
-            >
-              LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </a>
             <span className="text-sm text-foreground/70">
               Studio · {SITE.location}
             </span>
