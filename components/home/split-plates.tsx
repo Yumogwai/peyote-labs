@@ -114,7 +114,7 @@ function Plate({ plate, index }: { plate: (typeof PLATES)[number]; index: number
 
 /**
  * Services and products as two plates. At rest they sit below the hero; as the
- * page scrolls they slide up over its lower edge, stopping at OVERLAP.
+ * page scrolls they glide up over its lower edge, stopping at OVERLAP.
  */
 const OVERLAP = { desktop: 144, mobile: 64 }
 
@@ -126,17 +126,29 @@ export function SplitPlates() {
     if (!el) return
     const wide = matchMedia('(min-width: 768px)')
     let frame = 0
-    const update = () => {
-      frame = 0
+    let current = 0
+    // full overlap after a quarter screen, eased out so it settles softly
+    const target = () => {
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.25)))
+      return 1 - Math.pow(1 - p, 3)
+    }
+    const paint = () => {
       const max = wide.matches ? OVERLAP.desktop : OVERLAP.mobile
-      // full overlap after half a screen of scrolling
-      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.5)))
-      el.style.transform = `translate3d(0, ${-p * max}px, 0)`
+      el.style.transform = `translate3d(0, ${(-current * max).toFixed(2)}px, 0)`
+    }
+    // the plates glide toward the scroll position instead of snapping to it
+    const tick = () => {
+      const t = target()
+      current += (t - current) * 0.16
+      if (Math.abs(t - current) < 0.001) current = t
+      paint()
+      frame = current === t ? 0 : requestAnimationFrame(tick)
     }
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+      if (!frame) frame = requestAnimationFrame(tick)
     }
-    update()
+    current = target()
+    paint()
     addEventListener('scroll', onScroll, { passive: true })
     addEventListener('resize', onScroll)
     return () => {
