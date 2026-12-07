@@ -15,7 +15,7 @@ export function StudioPhoto({
       <source srcSet="/studio.webp" type="image/webp" />
       <img
         src="/studio.jpg"
-        alt="The two people behind Peyote Labs, Warsaw"
+        alt="The two people behind Peyote Labs, Kraków"
         width={WIDTH}
         height={HEIGHT}
         className={cn('block h-auto w-full', className)}

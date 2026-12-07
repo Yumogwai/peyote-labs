@@ -6,8 +6,8 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata(
   '/about',
-  'Two-person AI studio in Warsaw',
-  'Peyote Labs is a two-person software studio in Warsaw led by Andrii Kuratov. We design, build, and run our own AI products — and apply the same craft to client work.',
+  'Two-person AI studio in Kraków',
+  'Peyote Labs is a two-person software studio in Kraków led by Andrii Kuratov. We design, build, and run our own AI products — and apply the same craft to client work.',
 )
 
 const PRINCIPLES = [
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <StudioPhoto priority />
           </div>
           <figcaption className="mt-3 font-display text-sm italic text-muted-foreground">
-            Warsaw. The two of us — Peyote Labs.
+            Kraków. The two of us — Peyote Labs.
           </figcaption>
         </figure>
 

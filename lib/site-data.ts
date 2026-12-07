@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://www.peyote-labs.com',
   email: 'hello@peyotelabs.com',
   linkedin: 'https://www.linkedin.com/company/peyote-labs-software-company/',
-  location: 'Warsaw',
+  location: 'Kraków',
 }
 
 export type ServiceFaq = { q: string; a: string }

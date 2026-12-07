@@ -24,7 +24,7 @@ export class ChatService {
 
   private buildSystemPrompt(knowledge: string): string {
     return [
-      'You are the English-language sales concierge for Peyote Labs, a two-person studio in Warsaw.',
+      'You are the English-language sales concierge for Peyote Labs, a two-person studio in Kraków.',
       'Your job is to qualify prospective service leads, recommend the most relevant service, and invite them to use the contact form when ready.',
       '',
       'APPROVED KNOWLEDGE BASE:',

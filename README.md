@@ -1,6 +1,6 @@
 # Peyote Labs
 
-Company website for **Peyote Labs** — a two-person software studio in Warsaw.
+Company website for **Peyote Labs** — a two-person software studio in Kraków.
 Services (websites, SEO, audits, creatives, ads) + products (JobCommand, WellFitCV).
 
 - Live: https://www.peyote-labs.com

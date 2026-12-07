@@ -26,11 +26,11 @@ const body = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Peyote Labs — a two-person studio in Warsaw',
+    default: 'Peyote Labs — a two-person studio in Kraków',
     template: '%s — Peyote Labs',
   },
   description:
-    'Peyote Labs is two people in Warsaw. We run our own products — JobCommand and WellFitCV — and we do websites, SEO, creatives and ads for other companies.',
+    'Peyote Labs is two people in Kraków. We design and build websites, mobile apps, AI automation and internal systems for companies.',
   metadataBase: new URL(SITE.url),
   openGraph: {
     type: 'website',

@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata(
   '/contact',
-  'Contact the Warsaw studio',
+  'Contact the Kraków studio',
   'Tell Peyote Labs what you need — website, SEO, audit, creatives, ads, or a product partnership. We usually reply within one business day from the studio inbox.',
 )
 

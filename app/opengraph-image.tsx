@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { brand } from '@/lib/brand'
 
-export const alt = 'Peyote Labs — a two-person studio in Warsaw'
+export const alt = 'Peyote Labs — a two-person studio in Kraków'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -82,7 +82,7 @@ export default function OpenGraphImage() {
               fontFamily: 'system-ui, sans-serif',
             }}
           >
-            Two people in Warsaw. JobCommand, WellFitCV, and client work: websites, SEO, creatives, ads.
+            Two people in Kraków. Websites, mobile apps, AI automation, internal systems and design.
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>peyote-labs.com</span>
-          <span style={{ color: brand.muted }}>Warsaw / Studio</span>
+          <span style={{ color: brand.muted }}>Kraków / Studio</span>
         </div>
       </div>
     ),

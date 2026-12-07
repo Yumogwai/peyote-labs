@@ -18,12 +18,12 @@ export function Hero() {
         <div className="animate-rise md:-mb-[clamp(1.5rem,2.85vw,3rem)]">
           <p className="mb-5 flex items-center gap-2.5 text-[0.95rem] font-semibold tracking-[0.01em] text-foreground [text-shadow:0_1px_2px_rgba(18,15,12,.9),0_0_14px_rgba(18,15,12,.85)] sm:text-base">
             <span aria-hidden className="h-px w-8 bg-pop shadow-[0_0_6px_rgba(18,15,12,.8)]" />
-            Peyote Labs — two people in Warsaw
+            Peyote Labs — two people in Kraków
           </p>
           <h1 className="font-display text-[clamp(2.75rem,6vw,6.25rem)] font-normal leading-[0.95] tracking-[-0.02em] text-foreground">
-            Our products are live.
-            <br />
-            <span className="italic text-pop">Client work is the same job.</span>
+            We build websites, apps{' '}
+            <br className="max-md:hidden" />
+            <span className="italic text-pop">and AI automation.</span>
           </h1>
         </div>
 
