@@ -3,7 +3,7 @@
 import { X, ArrowUp, ArrowRight, Loader2, AlertCircle, Check } from 'lucide-react'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
-import { saveChatHandoff } from '@/lib/chat-handoff'
+import { SITE } from '@/lib/site-data'
 import { CactusIcon } from '@/components/chat/cactus-icon'
 
 const SUGGESTIONS = [
@@ -236,7 +236,7 @@ export function ChatWidget() {
       setState((prev) => ({
         ...prev,
         status: 'error',
-        errorMessage: 'Unable to connect. Please try again or use the contact form.',
+        errorMessage: 'Unable to connect. Please try again or email the studio.',
       }))
     }
   }, [state.messages, state.showPrivacyBanner])
@@ -268,15 +268,13 @@ export function ChatWidget() {
     }
   }
 
-  // Navigate to contact form with prefilled data
+  // Open an email to the studio, prefilled with the chat summary
   const goToContact = () => {
-    if (state.handoffData) {
-      saveChatHandoff({
-        need: state.handoffData.need,
-        summary: state.handoffData.summary,
-      })
-    }
-    window.location.href = '/?from=chat#talk'
+    const need = state.handoffData?.need
+    const summary = state.handoffData?.summary
+    const subject = need ? `Project enquiry: ${need}` : 'Project enquiry'
+    const body = summary ? `Chat context:\n${summary}\n\n` : ''
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   // Close chat
@@ -450,14 +448,14 @@ export function ChatWidget() {
               {state.status === 'handoff' && (
                 <div className="mt-2 flex flex-col gap-2 border-t border-border pt-4">
                   <p className="text-sm text-muted-foreground">
-                    Ready to start a project conversation? I'll pass your details to the studio.
+                    Ready to start a project conversation? Send the studio an email — I'll prefill the summary.
                   </p>
                   <button
                     type="button"
                     onClick={goToContact}
                     className="flex w-full items-center justify-center gap-2 rounded-sm bg-pop-strong px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#c01560]"
                   >
-                    Continue on contact form
+                    Email the studio
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </button>
                   <button
@@ -473,7 +471,7 @@ export function ChatWidget() {
               {/* Budget alert banner */}
               {state.budgetAlert && state.status !== 'budget_exhausted' && (
                 <div className="rounded-md border-l-2 border-warning bg-surface-2 px-3 py-2 text-xs text-warning">
-                  Our AI budget is running low this month. The chat may become unavailable soon — use the contact form for guaranteed response.
+                  Our AI budget is running low this month. The chat may become unavailable soon — email the studio for a guaranteed response.
                 </div>
               )}
 

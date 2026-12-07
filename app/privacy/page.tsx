@@ -21,8 +21,8 @@ export default function PrivacyPage() {
           </Section>
           <Section title="How we use it">
             We use your information solely to respond to your enquiry and, where relevant, to
-            carry out work you have asked us to do. The contact form delivers the message to
-            our studio inbox. Replies come from {SITE.email}.
+            carry out work you have asked us to do. You reach us by email at {SITE.email}, and replies come
+            from the same address.
           </Section>
           <Section title="Analytics">
             We use privacy-respecting analytics to understand aggregate site usage. This does
@@ -32,8 +32,8 @@ export default function PrivacyPage() {
             The &quot;Ask Peyote Labs&quot; chat stores your messages under an anonymous conversation ID
             in a cookie and in our database so we can continue the thread and improve the service.
             Do not paste passwords, API keys, payment card numbers, or other secrets into chat.
-            If you continue to the contact form from chat, a short summary may be copied into the
-            message field on your device only — it is not added to the page URL.
+            If you choose to email the studio from chat, a short summary is prefilled into a new
+            message in your own email app — nothing is sent until you send it.
           </Section>
           <Section title="Your rights">
             You can ask us what we hold about you, and request that we correct or delete it, by
