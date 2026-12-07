@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
-import { PRODUCTS, SITE } from "@/lib/site-data";
+import { SERVICES } from "@/lib/site-data";
 
 const LINKS: { href: string; label: string; external?: boolean }[] = [
-  ...PRODUCTS.map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
-  { href: "/services", label: "Services" },
+  ...SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.name })),
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },

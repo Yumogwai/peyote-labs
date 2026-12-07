@@ -6,26 +6,26 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata(
   '/about',
-  'Two-person AI studio in Kraków',
-  'Peyote Labs is a two-person software studio in Kraków led by Andrii Kuratov. We design, build, and run our own AI products — and apply the same craft to client work.',
+  'Two-person design & build studio in Kraków',
+  'Peyote Labs is a two-person studio in Kraków. We design and build websites, mobile apps, AI automation and internal systems — from first sketch to launch.',
 )
 
 const PRINCIPLES = [
   {
-    title: 'We ship, then we talk.',
-    body: 'Our products are live with real users. We would rather show you something working than pitch you a roadmap.',
+    title: 'Show, then talk.',
+    body: 'We would rather put a working version in front of you than pitch a roadmap. Early, real and improved on evidence.',
   },
   {
     title: 'Honest about AI.',
-    body: 'AI is a tool, not a personality. We use it where it earns its place and say so where it does not. WellFitCV never fabricates experience — that is a rule, not a feature.',
+    body: 'AI lets two people ship what used to take a team. We use it where it earns its place — and say so plainly where it does not.',
   },
   {
     title: 'Small on purpose.',
-    body: 'Two people means no account managers, no hand-offs, and no diluted work. You talk to the people building the thing.',
+    body: 'Two people means no account managers, no hand-offs and no diluted work. You talk to the people building the thing.',
   },
   {
     title: 'Systems over heroics.',
-    body: 'We automate what should repeat — SEO, creative, reporting — so results do not depend on someone remembering to do them.',
+    body: 'We automate what should repeat, so results do not depend on someone remembering to do them.',
   },
 ]
 
@@ -34,8 +34,8 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About"
-        title="A two-person studio that ships."
-        intro="We design, build, and run our own AI products — shipped to real users, not demos. The same craft goes into everything we do for clients."
+        title="Two people. One studio. Kraków."
+        intro="We design and build websites, mobile apps, automation and internal systems — and we do it ourselves, from first sketch to launch."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -52,32 +52,23 @@ export default function AboutPage() {
           <Eyebrow as="h2">What Peyote Labs is</Eyebrow>
           <div className="mt-6 flex flex-col gap-5 text-pretty leading-relaxed text-foreground/90">
             <p>
-              Peyote Labs is a two-person software studio in {SITE.location}. We build
-              practical AI products — JobCommand and WellFitCV are live SaaS with real users —
-              and we help companies grow with websites, SEO, marketing audits, creatives, and
-              ads. The same people who ship the products do the client work.
+              Peyote Labs is a two-person design and build studio in {SITE.location}. We make
+              websites, mobile apps, AI automation, internal systems and brand design for
+              companies that want something real shipped — not another deck.
             </p>
             <p>
-              The public face of the studio is{' '}
-              <a
-                href="https://www.linkedin.com/in/andriikuratov"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent underline-offset-4 hover:underline"
-              >
-                Andrii Kuratov
-              </a>
-              — a PM who vibe-codes products and automations alongside the day job. The studio
-              stays small on purpose: two people, no account layer, no diluted hand-offs.
+              With AI in our toolkit, two people now cover what used to take a whole team:
+              strategy, design, code, content and launch. That keeps projects fast and the
+              quality in one pair of hands.
             </p>
             <p>
               We do not carry a roster of fake enterprise logos or borrowed pedigree. What we
-              have is working products, a clear way of working, and the willingness to tell
-              you when something is not worth building.
+              offer is a clear way of working, working software early, and the willingness to
+              tell you when something is not worth building.
             </p>
             <p>
-              When we take on client work, you get the same two people who ship JobCommand and
-              WellFitCV — not a junior team behind a polished deck.
+              When you write to us, you reach the two people in the photo — the same people who
+              will design, build and look after what you need.
             </p>
           </div>
         </div>
@@ -94,16 +85,16 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start gap-5 rounded-xl border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:mt-24">
+        <div className="mt-16 flex flex-col items-start gap-5 rounded-md border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:mt-24">
           <div className="max-w-lg">
             <h2 className="font-display text-xl font-medium">
-              If that sounds like the kind of team you want, let&apos;s talk.
+              Sounds like the team you need? Let&apos;s talk.
             </h2>
             <p className="mt-2 leading-relaxed text-muted-foreground">
               Write to the studio inbox. Replies come from the people doing the work.
             </p>
           </div>
-          <PrimaryCta href="/contact">Write to us</PrimaryCta>
+          <PrimaryCta href="/#talk">Write to us</PrimaryCta>
         </div>
       </section>
     </>

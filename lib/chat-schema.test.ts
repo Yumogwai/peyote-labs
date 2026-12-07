@@ -32,7 +32,7 @@ describe('chatReplySchema', () => {
     expect(
       chatReplySchema.safeParse({
         answer: 'A marketing audit is a good first step.',
-        detectedNeed: 'Audit',
+        detectedNeed: 'Automation',
         shouldHandoff: true,
         handoffSummary: 'Visitor wants a funnel and tracking review.',
       }).success,

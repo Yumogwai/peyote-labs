@@ -43,7 +43,7 @@ export class ChatService {
       'RESPONSE FORMAT (JSON only, no extra text):',
       '{',
       '  "answer": "your plain-text response to the visitor (max 1200 chars, no HTML)",',
-      '  "detectedNeed": "Website" | "SEO" | "Audit" | "Creatives" | "Ads" | "Product partnership" | "Other" | null,',
+      '  "detectedNeed": "Website" | "Mobile app" | "Automation" | "Internal system" | "Design" | "New product" | "Other" | null,',
       '  "shouldHandoff": boolean,',
       '  "handoffSummary": "short summary for the contact form (max 500 chars, no HTML) or null"',
       '}',

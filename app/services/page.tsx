@@ -7,8 +7,8 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata(
   '/services',
-  'Websites, SEO & growth systems',
-  'Websites, SEO and SEO automation, marketing audits, creative generation, and advertising — run as systems, not one-off deliverables.',
+  'Websites, mobile apps, automation & design',
+  'Peyote Labs designs and builds websites, mobile apps, AI automation, internal systems and brand design — two people in Kraków, from first sketch to launch.',
 )
 
 export default function ServicesPage() {
@@ -16,9 +16,9 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="We build and grow digital systems for businesses."
-        intro="Five services, run with the same craft we put into our own products. Pick one, or let us diagnose where the leverage is."
-        cta={<PrimaryCta href="/contact">Talk to the studio</PrimaryCta>}
+        title="Five crafts, one studio."
+        intro="Websites, mobile apps, automation, internal systems and design — built by the same two people from first sketch to launch. Pick one, or tell us the problem and we will suggest where to start."
+        cta={<PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>}
       />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -44,17 +44,17 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-start gap-5 rounded-xl border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div className="mt-14 flex flex-col items-start gap-5 rounded-md border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="max-w-lg">
             <h3 className="font-display text-xl font-medium">
               Not sure where to start?
             </h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
-              A marketing audit is usually the honest first step — it tells us what to cut,
-              fix, and double down on.
+              Tell us what slows your business down. We will suggest the smallest thing worth
+              building first — and say so if the answer is not software.
             </p>
           </div>
-          <PrimaryCta href="/contact">Talk to the studio</PrimaryCta>
+          <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
         </div>
       </section>
     </>

@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({
           </Link>
           <div className="mt-8 flex items-baseline gap-4">
             <span className="font-display text-lg text-accent">{service.index}</span>
-            <h1 className="max-w-3xl font-display text-4xl font-medium leading-[1.12] text-balance sm:text-5xl">
+            <h1 className="max-w-3xl font-display text-[clamp(2.5rem,5vw,4.5rem)] font-normal leading-[1] tracking-[-0.02em] text-balance">
               {service.name}
             </h1>
           </div>
@@ -63,7 +63,7 @@ export default async function ServiceDetailPage({
             {service.short}
           </p>
           <div className="mt-8">
-            <PrimaryCta href="/contact">Talk to the studio</PrimaryCta>
+            <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
           </div>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default async function ServiceDetailPage({
                 <p key={p.slice(0, 48)}>{p}</p>
               ))}
             </div>
-            <p className="mt-8 rounded-lg border border-accent/25 bg-accent/5 p-5 text-sm leading-relaxed text-accent">
+            <p className="mt-8 rounded-md border border-accent/25 bg-accent/5 p-5 text-sm leading-relaxed text-accent">
               {service.outcome}
             </p>
           </div>
@@ -118,7 +118,7 @@ export default async function ServiceDetailPage({
                 {service.outcomes.map((o) => (
                   <div
                     key={o}
-                    className="rounded-lg border border-border bg-surface/40 p-5 text-sm leading-relaxed text-foreground/90"
+                    className="rounded-md border border-border bg-surface/40 p-5 text-sm leading-relaxed text-foreground/90"
                   >
                     {o}
                   </div>
@@ -163,7 +163,7 @@ export default async function ServiceDetailPage({
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <TextLink href={`/services/${next.slug}`}>Next: {next.name}</TextLink>
-            <PrimaryCta href="/contact">Talk to the studio</PrimaryCta>
+            <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
           </div>
         </div>
       </div>

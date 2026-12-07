@@ -58,7 +58,7 @@ function replyPayload(reply: ChatReply, budget?: { alert: boolean; exhausted: bo
 export async function POST(request: NextRequest) {
   if (process.env.CHAT_ENABLED !== 'true') {
     return NextResponse.json(
-      { error: 'Chat is currently unavailable', handoffUrl: '/contact' },
+      { error: 'Chat is currently unavailable', handoffUrl: '/#talk' },
       { status: 503, headers: SECURITY_HEADERS },
     )
   }
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
       {
         error: 'Rate limit exceeded',
         retryAfterMs: rateLimitResult.resetMs,
-        handoffUrl: '/contact',
+        handoffUrl: '/#talk',
       },
       {
         status: 429,
@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
   const budgetStatus = budgetTracker.getStatus()
   if (!budgetStatus.allowed && inbound.action === 'allow') {
     return NextResponse.json(
-      { error: 'AI budget exhausted for this month', handoffUrl: '/contact' },
+      { error: 'AI budget exhausted for this month', handoffUrl: '/#talk' },
       { status: 503, headers: SECURITY_HEADERS },
     )
   }
@@ -160,7 +160,7 @@ export async function POST(request: NextRequest) {
     console.error('[chat] Model error:', message, error)
     const payload: Record<string, string> = {
       error: 'Unable to generate response',
-      handoffUrl: '/contact',
+      handoffUrl: '/#talk',
     }
     if (process.env.NODE_ENV !== 'production') {
       payload.detail = message

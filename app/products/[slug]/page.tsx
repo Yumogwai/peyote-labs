@@ -57,7 +57,7 @@ export default async function ProductDetailPage({
           <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <Eyebrow as="h2">Live product</Eyebrow>
-              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.12] sm:text-5xl">
+              <h1 className="mt-4 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-normal leading-[1] tracking-[-0.02em]">
                 {product.name}
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">{product.domain}</p>
@@ -73,7 +73,7 @@ export default async function ProductDetailPage({
                 <PrimaryCta href={product.url} external>
                   Open {product.name}
                 </PrimaryCta>
-                <TextLink href="/contact">Work with Peyote Labs</TextLink>
+                <TextLink href="/#talk">Work with Peyote Labs</TextLink>
               </div>
             </div>
             <Mock />
@@ -83,7 +83,7 @@ export default async function ProductDetailPage({
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <Eyebrow as="h2">Inside {product.name}</Eyebrow>
-        <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+        <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
           {product.features.map((f) => (
             <div key={f.title} className="bg-background p-8">
               <h2 className="font-display text-lg font-medium">{f.title}</h2>
@@ -92,7 +92,7 @@ export default async function ProductDetailPage({
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col items-start gap-5 rounded-xl border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div className="mt-16 flex flex-col items-start gap-5 rounded-md border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="max-w-lg">
             <h2 className="font-display text-xl font-medium">
               Want something like this built?
@@ -102,7 +102,7 @@ export default async function ProductDetailPage({
               have in mind.
             </p>
           </div>
-          <PrimaryCta href="/contact">Work with Peyote Labs</PrimaryCta>
+          <PrimaryCta href="/#talk">Work with Peyote Labs</PrimaryCta>
         </div>
       </section>
     </>

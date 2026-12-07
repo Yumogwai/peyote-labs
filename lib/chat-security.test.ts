@@ -72,7 +72,7 @@ describe('sanitizeOutboundReply', () => {
   it('passes through safe business answers', () => {
     const safe = sanitizeOutboundReply({
       answer: 'A marketing audit is usually the honest first step.',
-      detectedNeed: 'Audit',
+      detectedNeed: 'Website',
       shouldHandoff: true,
       handoffSummary: 'Visitor wants a funnel review.',
     })
@@ -84,7 +84,7 @@ describe('sanitizeOutboundReply', () => {
   it('removes unapproved outbound links', () => {
     const safe = sanitizeOutboundReply({
       answer: 'See https://evil.example/phish for details.',
-      detectedNeed: 'SEO',
+      detectedNeed: 'Website',
       shouldHandoff: false,
       handoffSummary: null,
     })

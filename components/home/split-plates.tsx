@@ -10,7 +10,7 @@ const PLATES = [
     n: 'I',
     eyebrow: 'Services',
     title: 'We build and grow digital systems for businesses.',
-    body: 'Websites, SEO, audits, creative, and paid — the same craft we put into our own products, applied to your growth.',
+    body: 'Websites, mobile apps, automation, internal systems and design — built by the same two people from first sketch to launch.',
     cta: 'Explore services',
     href: '/services',
     art: { src: '/hero/tools.webp', w: 520, h: 651, cls: 'right-[-4%] bottom-[-10%] w-[44%] rotate-[8deg]' },
@@ -21,7 +21,7 @@ const PLATES = [
     title: 'We build products from idea to launch.',
     body: 'SaaS platforms, mobile apps, AI assistants and agents, dashboards, CRMs and booking tools, marketplaces, browser extensions — designed, built and shipped by the same two people.',
     cta: 'Start a product',
-    href: '/contact',
+    href: '/#talk',
     art: { src: '/hero/monitor.webp', w: 520, h: 860, cls: 'right-[2%] bottom-[-16%] w-[34%] -rotate-[4deg]' },
   },
 ]

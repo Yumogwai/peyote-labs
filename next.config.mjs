@@ -9,6 +9,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Contact lives as the last section of the landing page.
+      { source: '/contact', destination: '/#talk', permanent: true },
       // Collapse apex → www in one hop when the request hits this app.
       {
         source: '/:path*',
@@ -16,6 +18,11 @@ const nextConfig = {
         destination: 'https://www.peyote-labs.com/:path*',
         permanent: true,
       },
+      // services renamed in the 2026 repositioning
+      { source: '/services/seo', destination: '/services/websites', permanent: true },
+      { source: '/services/creatives', destination: '/services/design', permanent: true },
+      { source: '/services/marketing-audit', destination: '/services', permanent: true },
+      { source: '/services/advertising', destination: '/services', permanent: true },
     ]
   },
   async headers() {

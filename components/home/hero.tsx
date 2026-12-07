@@ -3,10 +3,10 @@ import { HeroParallax } from '@/components/home/hero-parallax'
 
 const SECTIONS = [
   { n: 'I', label: 'Websites', href: '/services/websites' },
-  { n: 'II', label: 'Mobile apps', href: '/services' },
-  { n: 'III', label: 'Automation', href: '/services' },
-  { n: 'IV', label: 'Internal systems', href: '/services' },
-  { n: 'V', label: 'Design', href: '/services' },
+  { n: 'II', label: 'Mobile apps', href: '/services/mobile-apps' },
+  { n: 'III', label: 'Automation', href: '/services/automation' },
+  { n: 'IV', label: 'Internal systems', href: '/services/internal-systems' },
+  { n: 'V', label: 'Design', href: '/services/design' },
 ]
 
 export function Hero() {
