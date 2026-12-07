@@ -5,9 +5,10 @@ export const brand = {
   mark: '#161310',
   text: '#f1e9dc',
   muted: '#9d9385',
-  accent: '#d4a07c',
-  accentDeep: '#c07d52',
-  accentLight: '#e8c4a0',
+  accent: '#ff2d8a',
+  accentDeep: '#d81b6a',
+  accentLight: '#ffd27a',
+  gold: '#e3b55c',
   sand: '#e8d6b8',
   border: 'rgba(232, 214, 180, 0.14)',
 } as const

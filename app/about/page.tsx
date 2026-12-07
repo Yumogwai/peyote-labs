@@ -94,7 +94,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start gap-5 rounded-xl border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:mt-24">
+        <div className="mt-16 flex flex-col items-start gap-5 rounded-md border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:mt-24">
           <div className="max-w-lg">
             <h2 className="font-display text-xl font-medium">
               If that sounds like the kind of team you want, let&apos;s talk.

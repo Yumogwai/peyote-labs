@@ -11,7 +11,7 @@ export function PipelineMock({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-xl border border-border bg-surface/80 shadow-2xl shadow-black/40',
+        'overflow-hidden rounded-md border border-border bg-surface/80 shadow-2xl shadow-black/40',
         className,
       )}
     >
@@ -58,7 +58,7 @@ export function ResumeMock({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-xl border border-border bg-surface/80 shadow-2xl shadow-black/40',
+        'overflow-hidden rounded-md border border-border bg-surface/80 shadow-2xl shadow-black/40',
         className,
       )}
     >

@@ -44,7 +44,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-start gap-5 rounded-xl border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div className="mt-14 flex flex-col items-start gap-5 rounded-md border border-border bg-surface/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="max-w-lg">
             <h3 className="font-display text-xl font-medium">
               Not sure where to start?

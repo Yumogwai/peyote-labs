@@ -115,7 +115,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-xl border border-accent/30 bg-accent/5 p-8">
+      <div className="flex flex-col items-start gap-4 rounded-md border border-accent/30 bg-accent/5 p-8">
         <span className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/40 bg-accent/10">
           <Check className="h-5 w-5 text-accent" />
         </span>
@@ -132,7 +132,7 @@ export function ContactForm() {
 
   if (mailtoOpened) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-xl border border-border bg-surface/40 p-8">
+      <div className="flex flex-col items-start gap-4 rounded-md border border-border bg-surface/40 p-8">
         <h2 className="font-display text-xl font-medium">
           Finish sending from your email.
         </h2>

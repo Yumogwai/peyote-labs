@@ -15,7 +15,7 @@ export function PrimaryCta({
   className?: string
 }) {
   const cls = cn(
-    'group inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-2',
+    'group inline-flex items-center gap-2 rounded-sm bg-pop-strong px-5 py-3 text-sm font-medium text-white shadow-lg shadow-pop/20 transition-colors hover:bg-[#c01560]',
     className,
   )
   const inner = (
@@ -50,7 +50,7 @@ export function TextLink({
   className?: string
 }) {
   const cls = cn(
-    'group inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground',
+    'group inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-pop',
     className,
   )
   const inner = (
@@ -116,7 +116,7 @@ export function PageHeader({
         }
       >
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.12] text-balance sm:text-5xl">
+        <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.5rem,5vw,4.5rem)] font-normal leading-[1] tracking-[-0.02em] text-balance">
           {title}
         </h1>
         {intro && (

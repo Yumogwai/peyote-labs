@@ -22,7 +22,7 @@ export default function ProductsPage() {
       />
 
       <section className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 sm:px-8 sm:py-24">
-        <article className="grid gap-8 rounded-xl border border-border bg-surface/30 p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
+        <article className="grid gap-8 rounded-md border border-border bg-surface/30 p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="font-display text-2xl font-medium sm:text-3xl">
               {jobcommand.name}
@@ -41,7 +41,7 @@ export default function ProductsPage() {
           <PipelineMock />
         </article>
 
-        <article className="grid gap-8 rounded-xl border border-border bg-surface/30 p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
+        <article className="grid gap-8 rounded-md border border-border bg-surface/30 p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
           <div className="lg:order-2">
             <h2 className="font-display text-2xl font-medium sm:text-3xl">
               {wellfitcv.name}
