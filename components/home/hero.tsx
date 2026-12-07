@@ -15,8 +15,9 @@ export function Hero() {
       <HeroParallax />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-[calc(7rem+4rem)] sm:px-8 md:flex-row md:items-end md:justify-between md:px-[4.5vw] md:pb-[calc(max(5vh,6rem)+9rem)] [text-shadow:0_2px_24px_rgba(18,15,12,.5)]">
-        <div className="animate-rise md:-mb-[clamp(3rem,5.7vw,6rem)]">
-          <p className="mb-4 text-sm font-medium text-foreground/85">
+        <div className="animate-rise md:-mb-[clamp(1.5rem,2.85vw,3rem)]">
+          <p className="mb-5 flex items-center gap-2.5 text-[0.95rem] font-semibold tracking-[0.01em] text-foreground [text-shadow:0_1px_2px_rgba(18,15,12,.9),0_0_14px_rgba(18,15,12,.85)] sm:text-base">
+            <span aria-hidden className="h-px w-8 bg-pop shadow-[0_0_6px_rgba(18,15,12,.8)]" />
             Peyote Labs — two people in Warsaw
           </p>
           <h1 className="font-display text-[clamp(2.75rem,6vw,6.25rem)] font-normal leading-[0.95] tracking-[-0.02em] text-foreground">
@@ -28,7 +29,7 @@ export function Hero() {
 
         <nav
           aria-label="Sections"
-          className="animate-rise -mb-12 grid w-fit shrink-0 md:-mb-[clamp(3rem,5.7vw,6rem)] grid-cols-[auto_auto] items-baseline gap-x-7 gap-y-1.5 [animation-delay:180ms]"
+          className="animate-rise -mb-12 grid w-fit shrink-0 md:-mb-[clamp(1.5rem,2.85vw,3rem)] grid-cols-[auto_auto] items-baseline gap-x-7 gap-y-1.5 [animation-delay:180ms]"
         >
           {SECTIONS.map((s) => (
             <Link key={s.href} href={s.href} className="group col-span-2 grid grid-cols-subgrid items-baseline rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pop">

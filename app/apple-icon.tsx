@@ -22,18 +22,15 @@ export default function AppleIcon() {
         }}
       >
         <svg width="128" height="128" viewBox="0 0 24 24" fill="none">
-          <ellipse cx="12" cy="2.4" rx="4.4" ry="1.15" stroke={CACTUS.gold} strokeWidth="1.1" />
-          <g stroke={brand.text} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d={CACTUS.body} />
-            <path d={CACTUS.ribs} opacity="0.6" />
-          </g>
+          <path d={CACTUS.body} stroke={brand.text} strokeWidth="1.4" strokeLinejoin="round" />
+          <path d={CACTUS.ribs} stroke={brand.text} strokeWidth="1" strokeLinecap="round" opacity="0.55" />
           {CACTUS.tufts.map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="0.75" fill={brand.text} />
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="0.85" fill={brand.text} />
           ))}
           {CACTUS.petals.map((r) => (
-            <ellipse key={r} cx="12" cy="6.3" rx="1.5" ry="2.9" fill={CACTUS.pop} transform={`rotate(${r} 12 9)`} />
+            <ellipse key={r} cx="12" cy="10.2" rx="1.15" ry="1.9" fill={CACTUS.pop} transform={`rotate(${r + 90} 12 12)`} />
           ))}
-          <circle cx="12" cy="8.9" r="1.1" fill={CACTUS.gold} />
+          <circle cx="12" cy="12" r="0.95" fill={CACTUS.gold} />
         </svg>
       </div>
     ),
