@@ -1,11 +1,10 @@
-import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/contact/copy-button";
 import { TalkScene } from "@/components/contact/talk-scene";
 import { SITE } from "@/lib/site-data";
 
 /**
- * "Talk to us" in one screen: painted scene on the right, heading, contacts and
- * the form on the left. Home page finale (#talk); /contact redirects here.
+ * "Talk to us" in one screen: painted scene on the right, heading and the
+ * studio email on the left. Home page finale (#talk); /contact redirects here.
  */
 export function TalkSection({
   as: Heading = "h2",
@@ -35,24 +34,30 @@ export function TalkSection({
             Talk to <span className="italic text-pop">us.</span>
           </Heading>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-foreground/15 pb-6">
-            <div className="flex items-center gap-3">
-              <a
-                href={`mailto:${SITE.email}`}
-                className="text-base text-foreground transition-colors hover:text-pop sm:text-lg"
-              >
-                {SITE.email}
-              </a>
-              <CopyButton value={SITE.email} label="email" />
-            </div>
-            <span className="text-sm text-foreground/70">
-              Studio · {SITE.location}
-            </span>
+          <p className="mt-8 max-w-md text-base leading-relaxed text-foreground/75 sm:text-lg">
+            Tell us what you need in a few lines. We reply within one business day.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-4 border-b border-foreground/15 pb-8">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none tracking-[-0.01em] text-foreground transition-colors hover:text-pop [text-shadow:0_2px_18px_rgba(18,15,12,.6)]"
+            >
+              {SITE.email}
+            </a>
+            <CopyButton value={SITE.email} label="email" />
           </div>
 
-          <div className="mt-6">
-            <ContactForm />
-          </div>
+          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+            <div>
+              <dt className="text-foreground/55">Founder</dt>
+              <dd className="mt-1 text-base text-foreground">{SITE.founder}</dd>
+            </div>
+            <div>
+              <dt className="text-foreground/55">Studio</dt>
+              <dd className="mt-1 text-base text-foreground">{SITE.location}, Poland</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
