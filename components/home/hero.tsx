@@ -15,7 +15,7 @@ export function Hero() {
       <HeroParallax />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-[calc(7rem+4rem)] sm:px-8 md:flex-row md:items-end md:justify-between md:px-[4.5vw] md:pb-[calc(max(5vh,6rem)+9rem)] [text-shadow:0_2px_24px_rgba(18,15,12,.5)]">
-        <div className="animate-rise">
+        <div className="animate-rise -mb-12 md:-mb-[clamp(3rem,5.7vw,6rem)]">
           <p className="mb-4 text-sm font-medium text-foreground/85">
             Peyote Labs — two people in Warsaw
           </p>
