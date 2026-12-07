@@ -21,13 +21,29 @@ export function SiteNav() {
     setOpen(false)
   }, [pathname])
 
-  // Home opens on the full-screen hero, which carries its own section nav
-  if (pathname === '/') return null
+  // Home: the bar floats over the painted hero, no ground and no border
+  const overHero = pathname === '/'
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="Peyote Labs home" className="shrink-0">
+    <header
+      className={cn(
+        'top-0 z-50',
+        overHero
+          ? 'absolute inset-x-0 [text-shadow:0_1px_16px_rgba(18,15,12,.55)]'
+          : 'sticky border-b border-border bg-background/95',
+      )}
+    >
+      <div
+        className={cn(
+          'mx-auto flex items-center justify-between px-5 sm:px-8',
+          overHero ? 'h-20 max-w-[1600px] md:px-[4.5vw]' : 'h-16 max-w-6xl',
+        )}
+      >
+        <Link
+          href="/"
+          aria-label="Peyote Labs home"
+          className={cn('shrink-0', overHero && '[&_.italic]:text-foreground/80')}
+        >
           <LogoWordmark />
         </Link>
 
@@ -40,7 +56,11 @@ export function SiteNav() {
                 href={l.href}
                 className={cn(
                   'text-sm transition-colors',
-                  active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  overHero
+                    ? 'font-medium text-foreground/85 hover:text-foreground'
+                    : active
+                      ? 'text-foreground'
+                      : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {l.label}
@@ -49,16 +69,24 @@ export function SiteNav() {
           })}
           <Link
             href="/contact"
-            className="rounded-sm border border-accent/50 px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+            className={cn(
+              'rounded-sm border px-4 py-2 text-sm font-medium transition-colors',
+              overHero
+                ? 'ml-6 border-foreground/70 text-foreground [text-shadow:none] hover:border-foreground hover:bg-foreground hover:text-background'
+                : 'border-accent/50 text-accent hover:bg-accent hover:text-accent-foreground',
+            )}
           >
-            Contact
+            Talk to us
           </Link>
         </nav>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-foreground md:hidden"
+          className={cn(
+            'flex h-10 w-10 items-center justify-center rounded-sm border text-foreground md:hidden',
+            overHero ? 'border-foreground/50 bg-background/30 backdrop-blur-sm' : 'border-border',
+          )}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >
@@ -84,7 +112,7 @@ export function SiteNav() {
               onClick={() => setOpen(false)}
               className="mt-1 rounded-sm border border-accent/50 px-3 py-3 text-sm font-medium text-accent"
             >
-              Contact
+              Talk to us
             </Link>
           </div>
         </nav>
