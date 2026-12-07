@@ -55,6 +55,32 @@ function useLauncherVisible() {
   return !isHome || scrolledPast
 }
 
+/** How far the site footer has risen into view, so the launcher can sit above it. */
+function useFooterLift() {
+  const [lift, setLift] = useState(0)
+  useEffect(() => {
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const footer = document.querySelector('body footer')
+      if (!footer) return setLift(0)
+      setLift(Math.max(0, Math.round(window.innerHeight - footer.getBoundingClientRect().top)))
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+  return lift
+}
+
 function Launcher({ open, onClick }: { open: boolean; onClick: () => void }) {
   return (
     <button
@@ -90,6 +116,7 @@ export function ChatWidget() {
   const panelRef = useRef<HTMLElement>(null)
   const isFirstOpen = useRef(true)
   const launcherVisible = useLauncherVisible()
+  const footerLift = useFooterLift()
 
   // Load privacy acceptance from localStorage
   useEffect(() => {
@@ -276,6 +303,7 @@ export function ChatWidget() {
         className={`fixed bottom-5 right-5 z-50 transition-all duration-500 ease-out sm:bottom-7 sm:right-7 ${
           launcherVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
         }`}
+        style={{ marginBottom: footerLift }}
         inert={!launcherVisible}
         onKeyDown={handleKeyDown}
       >
@@ -285,7 +313,11 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end sm:bottom-7 sm:right-7" onKeyDown={handleKeyDown}>
+    <div
+      className="fixed bottom-5 right-5 z-50 flex flex-col items-end sm:bottom-7 sm:right-7"
+      style={{ marginBottom: footerLift }}
+      onKeyDown={handleKeyDown}
+    >
       {open && (
         <section
           ref={panelRef}
