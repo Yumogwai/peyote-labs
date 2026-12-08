@@ -34,10 +34,14 @@ interface ChatState {
 
 const STORAGE_KEY = 'peyote_chat_privacy_accepted'
 
-/** On the home page the launcher waits until half the hero has scrolled away. */
+/** Pages that open with a full-screen painted hero. */
+const HERO_PAGES = (p: string | null) =>
+  p === '/' || p === '/about' || p === '/services' || !!p?.startsWith('/services/')
+
+/** Over a painted hero the launcher waits until half the hero has scrolled away. */
 function useLauncherVisible() {
   const pathname = usePathname()
-  const isHome = pathname === '/'
+  const isHome = HERO_PAGES(pathname)
   const [scrolledPast, setScrolledPast] = useState(false)
 
   useEffect(() => {
