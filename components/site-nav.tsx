@@ -30,8 +30,7 @@ export function SiteNav() {
     const el = document.getElementById("talk");
     if (!el) return;
     e.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
     history.replaceState(null, "", "/#talk");
   };
 

@@ -120,9 +120,9 @@ export function TalkScene() {
         const talkTop = el.getBoundingClientRect().top;
         const gap = talkTop - a.bottom;
         const y0 = innerHeight * 0.5;
-        const goal = reduced
-          ? 1
-          : clamp((y0 - a.bottom) / (y0 + gap - innerHeight * 0.2));
+        // Not gated by prefers-reduced-motion: the flight is driven by the
+        // visitor's own scroll, and gating it left him frozen by the woman
+        const goal = clamp((y0 - a.bottom) / (y0 + gap - innerHeight * 0.2));
         land += (goal - land) * 0.18;
         const q = land * land * (3 - 2 * land);
         // before the flight he rides the page; during it, pinned where it began
@@ -133,7 +133,7 @@ export function TalkScene() {
         ch.style.transform = `translate3d(${cx - baseX + x * d}px, ${cy - baseY + y * d}px, 0) rotate(${x * d * 0.06 + tilt}deg)`;
       } else {
         const top = el.getBoundingClientRect().top;
-        const target = reduced ? 0 : clamp(top / innerHeight, -0.3, 1);
+        const target = clamp(top / innerHeight, -0.3, 1);
         away += (target - away) * 0.12;
         ch.style.transform = `translate3d(${x * d - away * sw * 0.05}px, ${y * d - away * sh * 0.5}px, 0) rotate(${x * d * 0.06 - away * 9}deg)`;
       }
