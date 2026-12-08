@@ -103,40 +103,33 @@ export function TalkScene() {
         ? document.querySelector<HTMLElement>("[data-cherub-anchor]")
         : null;
       if (anchor) {
-        // Desktop: he waits above the screen, glides down as the studio
-        // section scrolls up, pauses under "About the studio" (wings brushing
-        // the photo), then carries on down to the woman. Tied to scroll both ways.
+        // Desktop: he waits under "About the studio" (wing brushing the
+        // photo), then flies down with the scroll to his spot by the woman.
+        // Tied to scroll both ways.
         const a = anchor.getBoundingClientRect();
         const r = sk.getBoundingClientRect();
         const cw = (393 / W) * sw;
-        const chh = (cw * 297) / 393;
         const baseX = r.left + (728 / W) * sw;
         const baseY = r.top + (5 / H) * sh;
         const restX = a.left - cw * 0.3;
         const restY = a.bottom + 12;
-        // Flight spans the whole studio section: starts as it peeks in at
-        // the bottom, lands once the link is 60% up the screen
-        const secTop =
-          anchor.closest("section")?.getBoundingClientRect().top ?? a.top;
-        const span = a.bottom - secTop + innerHeight * 0.4;
-        const target = reduced
-          ? 0
-          : clamp((a.bottom - innerHeight * 0.6) / span);
-        away += (target - away) * 0.12;
-        const e = away * away * (3 - 2 * away);
-        // Second leg: from under the link down to his spot in the painting,
-        // letter to the woman, done when "Talk to us" fills the screen
-        const gap = el.getBoundingClientRect().top - a.bottom;
+        // Flight starts once the link is half way up the screen: he holds
+        // his place on screen while the page runs under him, so he travels
+        // down the page with the scroll, and settles into the painting when
+        // its top is a fifth of the way down the screen.
+        const talkTop = el.getBoundingClientRect().top;
+        const gap = talkTop - a.bottom;
+        const y0 = innerHeight * 0.5;
         const goal = reduced
           ? 1
-          : clamp((innerHeight * 0.6 - a.bottom) / (innerHeight * 0.6 + gap));
-        land += (goal - land) * 0.12;
+          : clamp((y0 - a.bottom) / (y0 + gap - innerHeight * 0.2));
+        land += (goal - land) * 0.18;
         const q = land * land * (3 - 2 * land);
-        const ax = restX + e * cw * 0.8;
-        const ay = restY + e * (-chh - 60 - restY);
-        const cx = ax + (baseX - ax) * q;
-        const cy = ay + (baseY - ay) * q;
-        const tilt = -e * 12 + Math.sin(q * Math.PI) * 8;
+        // before the flight he rides the page; during it, pinned where it began
+        const fromY = Math.max(restY, y0 + 12);
+        const cx = restX + (baseX - restX) * q;
+        const cy = fromY + (baseY - fromY) * q;
+        const tilt = Math.sin(q * Math.PI) * 10;
         ch.style.transform = `translate3d(${cx - baseX + x * d}px, ${cy - baseY + y * d}px, 0) rotate(${x * d * 0.06 + tilt}deg)`;
       } else {
         const top = el.getBoundingClientRect().top;
