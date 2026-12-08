@@ -170,3 +170,30 @@ export function SceneHero({
     </section>
   )
 }
+
+/**
+ * Secondary-page hero: the floating art up top, one big word centred beneath it
+ * and a single call to action. No menu, no intro copy.
+ */
+export function CenteredSceneHero({
+  art,
+  title,
+  cta,
+}: {
+  art: SceneArt[]
+  title: React.ReactNode
+  cta?: React.ReactNode
+}) {
+  return (
+    <section className="relative isolate flex min-h-[640px] overflow-hidden h-svh">
+      <ParallaxScene art={art} />
+
+      <div className="relative z-10 mx-auto flex w-full flex-col items-center justify-end px-5 pb-[max(12vh,6rem)] text-center sm:px-8">
+        <h1 className="animate-rise font-display text-[clamp(4rem,13vw,13rem)] font-normal leading-[0.9] tracking-[-0.03em] text-foreground [text-shadow:0_2px_30px_rgba(18,15,12,.55)]">
+          {title}
+        </h1>
+        {cta && <div className="animate-rise mt-10 [animation-delay:180ms]">{cta}</div>}
+      </div>
+    </section>
+  )
+}
