@@ -4,6 +4,7 @@ import { ParallaxScene } from '@/components/parallax-scene'
 export function HeroParallax() {
   return (
     <ParallaxScene
+      continues
       art={[
         {
           src: '/hero/hand.webp',
