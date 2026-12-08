@@ -110,10 +110,10 @@ export function SceneHero({
 }) {
   return (
     <section className="relative isolate flex min-h-[640px] overflow-hidden h-svh">
-      <ParallaxScene art={art} />
+      <ParallaxScene art={art} continues />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-24 pt-28 sm:px-8 md:flex-row md:items-end md:justify-between md:px-[4.5vw] md:pb-[max(14vh,8rem)] [text-shadow:0_2px_24px_rgba(18,15,12,.5)]">
-        <div className="animate-rise max-w-3xl">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-[calc(7rem+4rem)] pt-28 sm:px-8 md:flex-row md:items-end md:justify-between md:px-[4.5vw] md:pb-[calc(max(5vh,6rem)+9rem)] [text-shadow:0_2px_24px_rgba(18,15,12,.5)]">
+        <div className="animate-rise max-w-3xl md:-mb-[clamp(1.5rem,2.85vw,3rem)]">
           {back && (
             <Link
               href={back.href}
@@ -140,7 +140,7 @@ export function SceneHero({
 
         <nav
           aria-label="Services"
-          className="animate-rise grid w-fit shrink-0 grid-cols-[auto_auto] items-baseline gap-x-7 gap-y-1.5 [animation-delay:180ms] max-md:hidden"
+          className="animate-rise grid w-fit shrink-0 grid-cols-[auto_auto] items-baseline gap-x-7 gap-y-1.5 [animation-delay:180ms] max-md:hidden md:-mb-[clamp(1.5rem,2.85vw,3rem)]"
         >
           {SERVICES.map((s) => {
             const on = s.slug === active
@@ -188,7 +188,7 @@ export function CenteredSceneHero({
 }) {
   return (
     <section className="relative isolate flex min-h-[640px] overflow-hidden h-svh">
-      <ParallaxScene art={art} backdrop={backdrop} />
+      <ParallaxScene art={art} backdrop={backdrop} continues />
 
       <div className="relative z-10 mx-auto flex w-full flex-col items-center justify-end px-5 pb-[calc(max(4.5vh,2.5rem)+1.5rem)] text-center sm:px-8">
         <h1 className="animate-rise font-display text-[clamp(4rem,13vw,13rem)] font-normal leading-[0.9] tracking-[-0.03em] text-foreground [text-shadow:0_2px_30px_rgba(18,15,12,.55)]">
