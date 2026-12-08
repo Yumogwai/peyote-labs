@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Check } from 'lucide-react'
-import { MineralBackdrop } from '@/components/mineral-backdrop'
+import { Check } from 'lucide-react'
+import { SceneHero, SERVICE_ART } from '@/components/scene-hero'
 import { PrimaryCta, TextLink, Eyebrow } from '@/components/primitives'
 import { JsonLd } from '@/components/json-ld'
 import { SERVICES, getService } from '@/lib/site-data'
@@ -39,34 +38,15 @@ export default async function ServiceDetailPage({
   return (
     <>
       <JsonLd data={serviceJsonLd(service)} />
-      <section className="relative overflow-hidden border-b border-border">
-        <MineralBackdrop density="quiet" />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent"
-        />
-        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            All services
-          </Link>
-          <div className="mt-8 flex items-baseline gap-4">
-            <span className="font-display text-lg text-accent">{service.index}</span>
-            <h1 className="max-w-3xl font-display text-[clamp(2.5rem,5vw,4.5rem)] font-normal leading-[1] tracking-[-0.02em] text-balance">
-              {service.name}
-            </h1>
-          </div>
-          <p className="mt-5 max-w-xl text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-            {service.short}
-          </p>
-          <div className="mt-8">
-            <PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>
-          </div>
-        </div>
-      </section>
+      <SceneHero
+        art={SERVICE_ART[service.slug] ?? SERVICE_ART.design}
+        back={{ href: '/services', label: 'All services' }}
+        eyebrow={`${service.index} — Services`}
+        title={service.name}
+        intro={service.short}
+        cta={<PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>}
+        active={service.slug}
+      />
 
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">

@@ -21,7 +21,7 @@ export function SiteNav() {
   }, [pathname]);
 
   // Pages that open with a full-bleed painting: content starts under the bar
-  const overHero = pathname === "/";
+  const overHero = pathname === "/" || pathname === "/services" || pathname.startsWith("/services/");
 
   // On the home page, glide to #talk instead of jumping
   const goTalk = (e: MouseEvent<HTMLAnchorElement>) => {

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { PageHeader, PrimaryCta } from '@/components/primitives'
+import { PrimaryCta } from '@/components/primitives'
+import { SceneHero, SERVICES_ART } from '@/components/scene-hero'
 import { SERVICES } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/seo'
 
@@ -14,10 +15,16 @@ export const metadata: Metadata = pageMetadata(
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Services"
-        title="Five crafts, one studio."
-        intro="Websites, mobile apps, automation, internal systems and design — built by the same two people from first sketch to launch. Pick one, or tell us the problem and we will suggest where to start."
+      <SceneHero
+        art={SERVICES_ART}
+        eyebrow="Services — one studio, five crafts"
+        title={
+          <>
+            Five crafts, <br className="max-md:hidden" />
+            <span className="italic text-pop">one studio.</span>
+          </>
+        }
+        intro="Websites, mobile apps, automation, internal systems and design — built by the same two people from first sketch to launch."
         cta={<PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>}
       />
 
