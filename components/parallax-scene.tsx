@@ -32,23 +32,10 @@ const SPORES = Array.from({ length: 24 }, (_, i) => {
 })
 
 /**
- * Painted backdrop stays still; art layers follow (or flee) the pointer at their own
- * depths, spores drift. Ignores touch; quieter with reduced motion.
+ * Every [data-depth] layer inside `root` eases toward the pointer (negative depth moves
+ * against it). Ignores touch; quieter with reduced motion.
  */
-export function ParallaxScene({
-  backdrop = '/hero/desert.webp',
-  art,
-  className,
-  continues = false,
-}: {
-  backdrop?: string
-  art: SceneArt[]
-  className?: string
-  /** The page carries the painting on below (home): pin its foot and veil the seam. */
-  continues?: boolean
-}) {
-  const root = useRef<HTMLDivElement>(null)
-
+export function usePointerParallax(root: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = root.current
     if (!el) return
@@ -82,7 +69,49 @@ export function ParallaxScene({
       removeEventListener('pointermove', onMove)
       cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [root])
+}
+
+/** A single layer that follows the pointer like the hero art, wherever it sits on the page. */
+export function PointerFloat({
+  depth,
+  className,
+  children,
+}: {
+  depth: number
+  className?: string
+  children: React.ReactNode
+}) {
+  const root = useRef<HTMLDivElement>(null)
+  usePointerParallax(root)
+  return (
+    <div ref={root} className={className}>
+      <div data-depth={depth} className="will-change-transform">
+        {children}
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Painted backdrop stays still; art layers follow (or flee) the pointer at their own
+ * depths, spores drift. Ignores touch; quieter with reduced motion.
+ */
+export function ParallaxScene({
+  backdrop = '/hero/desert.webp',
+  art,
+  className,
+  continues = false,
+}: {
+  backdrop?: string
+  art: SceneArt[]
+  className?: string
+  /** The page carries the painting on below (home): pin its foot and veil the seam. */
+  continues?: boolean
+}) {
+  const root = useRef<HTMLDivElement>(null)
+
+  usePointerParallax(root)
 
   return (
     <div ref={root} aria-hidden className={cn('pointer-events-none absolute inset-0', className)}>

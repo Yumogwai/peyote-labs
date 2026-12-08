@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/home/reveal'
+import { PointerFloat } from '@/components/parallax-scene'
 import { StudioPhoto } from '@/components/studio-photo'
 import { SITE } from '@/lib/site-data'
 
@@ -174,15 +175,17 @@ export function HowWeWork() {
             aria-hidden
             className="absolute inset-[10%] -z-10 rounded-full bg-[radial-gradient(circle,rgba(255,45,138,.22),transparent_65%)] blur-2xl"
           />
-          <Image
-            src="/hero/hourglass.webp"
-            alt=""
-            width={520}
-            height={922}
-            sizes="(min-width: 1024px) 30vw, 70vw"
-            className="hero-bob h-auto w-full drop-shadow-[0_40px_40px_rgba(0,0,0,.5)]"
-            style={{ animationDuration: '8s' }}
-          />
+          <PointerFloat depth={38}>
+            <Image
+              src="/hero/hourglass.webp"
+              alt=""
+              width={520}
+              height={922}
+              sizes="(min-width: 1024px) 30vw, 70vw"
+              className="hero-bob h-auto w-full drop-shadow-[0_40px_40px_rgba(0,0,0,.5)]"
+              style={{ animationDuration: '8s' }}
+            />
+          </PointerFloat>
         </Reveal>
       </div>
     </section>
@@ -206,7 +209,7 @@ export function Studio() {
       </div>
       <div className={`relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20 ${WRAP}`}>
         <Reveal>
-          <figure className="relative rotate-[-1.2deg] rounded-sm border border-[#e3b55c]/50 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,.85)] transition-transform duration-500 hover:rotate-0">
+          <figure className="relative rotate-[-1.2deg] rounded-sm border border-[#e3b55c]/50 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,.85)]">
             <div className="overflow-hidden rounded-[2px]">
               <StudioPhoto />
             </div>
