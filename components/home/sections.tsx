@@ -191,8 +191,20 @@ export function HowWeWork() {
 
 export function Studio() {
   return (
-    <section className="border-t border-foreground/10 py-24 sm:py-32">
-      <div className={`grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20 ${WRAP}`}>
+    <section className="relative overflow-hidden py-24 sm:py-32">
+      {/* a few quiet peyote blooms drifting in the dark; black drops out with screen */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <Image
+          src="/hero/studio-blooms.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-40 mix-blend-screen"
+        />
+        <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-background to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background to-transparent" />
+      </div>
+      <div className={`relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20 ${WRAP}`}>
         <Reveal>
           <figure className="relative rotate-[-1.2deg] rounded-sm border border-[#e3b55c]/50 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,.85)] transition-transform duration-500 hover:rotate-0">
             <div className="overflow-hidden rounded-[2px]">
