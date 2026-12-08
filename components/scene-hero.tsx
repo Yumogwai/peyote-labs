@@ -179,14 +179,16 @@ export function CenteredSceneHero({
   art,
   title,
   cta,
+  backdrop,
 }: {
   art: SceneArt[]
   title: React.ReactNode
   cta?: React.ReactNode
+  backdrop?: string
 }) {
   return (
     <section className="relative isolate flex min-h-[640px] overflow-hidden h-svh">
-      <ParallaxScene art={art} />
+      <ParallaxScene art={art} backdrop={backdrop} />
 
       <div className="relative z-10 mx-auto flex w-full flex-col items-center justify-end px-5 pb-[calc(max(4.5vh,2.5rem)+1.5rem)] text-center sm:px-8">
         <h1 className="animate-rise font-display text-[clamp(4rem,13vw,13rem)] font-normal leading-[0.9] tracking-[-0.03em] text-foreground [text-shadow:0_2px_30px_rgba(18,15,12,.55)]">
@@ -197,3 +199,31 @@ export function CenteredSceneHero({
     </section>
   )
 }
+
+/** About: a marble bust, an armillary sphere and a key over the desert at dusk. */
+export const ABOUT_ART: SceneArt[] = [
+  {
+    src: '/about/bust.webp',
+    w: 560,
+    h: 906,
+    depth: -26,
+    className: 'left-[2%] top-[10%] w-[32vw] md:left-[13%] md:top-[6%] md:w-[min(17vw,290px)]',
+    imgClassName: 'drop-shadow-[0_40px_40px_rgba(30,10,30,.45)] [animation-delay:-3s] [animation-duration:7s]',
+  },
+  {
+    src: '/about/sphere.webp',
+    w: 527,
+    h: 1000,
+    depth: 38,
+    className: 'left-[37%] top-[5%] w-[27vw] md:left-[43%] md:top-[4%] md:w-[min(14vw,250px)]',
+    imgClassName: 'drop-shadow-[0_40px_40px_rgba(30,10,30,.45)]',
+  },
+  {
+    src: '/about/key.webp',
+    w: 560,
+    h: 904,
+    depth: -18,
+    className: 'left-[67%] top-[9%] w-[30vw] md:left-[68%] md:top-[7%] md:w-[min(16vw,280px)]',
+    imgClassName: 'drop-shadow-[0_40px_40px_rgba(30,10,30,.45)] [animation-delay:-5s] [animation-duration:8s]',
+  },
+]

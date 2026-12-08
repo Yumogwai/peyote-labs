@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { PageHeader, PrimaryCta, Eyebrow } from '@/components/primitives'
+import { PrimaryCta, Eyebrow } from '@/components/primitives'
+import { ABOUT_ART, CenteredSceneHero } from '@/components/scene-hero'
 import { StudioPhoto } from '@/components/studio-photo'
 import { SITE } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/seo'
@@ -32,10 +33,11 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="About"
-        title="Two people. One studio. Kraków."
-        intro="We design and build websites, mobile apps, automation and internal systems — and we do it ourselves, from first sketch to launch."
+      <CenteredSceneHero
+        art={ABOUT_ART}
+        backdrop="/about/dusk.webp"
+        title="About us"
+        cta={<PrimaryCta href="/#talk">Talk to the studio</PrimaryCta>}
       />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
