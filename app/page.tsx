@@ -3,7 +3,7 @@ import { SplitPlates } from "@/components/home/split-plates";
 import { TalkSection } from "@/components/contact/talk-section";
 import { WhatWeDo, WhatWeBuild, HowWeWork, Studio } from "@/components/home/sections";
 import { pageMetadata } from "@/lib/seo";
-import { DesertNight } from "@/components/home/desert-night";
+import { PaintedBackdrop } from "@/components/home/desert-night";
 
 export const metadata = {
   ...pageMetadata(
@@ -21,10 +21,12 @@ export default function Home() {
     <>
       <Hero />
       <SplitPlates />
-      <DesertNight>
+      <PaintedBackdrop src="/hero/desert-night.webp">
         <WhatWeDo />
-      </DesertNight>
-      <WhatWeBuild />
+      </PaintedBackdrop>
+      <PaintedBackdrop src="/hero/desert-moon.webp">
+        <WhatWeBuild />
+      </PaintedBackdrop>
       <HowWeWork />
       <Studio />
       <TalkSection id="talk" />

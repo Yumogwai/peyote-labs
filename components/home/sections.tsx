@@ -90,11 +90,7 @@ const BUILD = [
 
 export function WhatWeBuild() {
   return (
-    <section className="relative overflow-hidden border-y border-foreground/10 py-24 sm:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_92%_0%,rgba(255,45,138,.09),transparent_70%)]"
-      />
+    <section className="relative py-32 sm:py-44">
       <div className={`relative ${WRAP}`}>
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Heading n="IV" label="What we build" className="max-w-3xl">
@@ -106,10 +102,10 @@ export function WhatWeBuild() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-foreground/10 bg-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
           {BUILD.map((b, i) => (
-            <Reveal key={b.name} delay={(i % 3) * 90} className="bg-background">
-              <div className="group relative h-full p-8 transition-colors duration-300 hover:bg-surface sm:p-10">
+            <Reveal key={b.name} delay={(i % 3) * 90} className="bg-background/70 backdrop-blur-sm">
+              <div className="group relative h-full p-8 transition-colors duration-300 hover:bg-surface/70 sm:p-10">
                 <span className="font-display text-sm italic text-pop">
                   {String(i + 1).padStart(2, '0')}
                 </span>
