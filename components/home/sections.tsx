@@ -217,6 +217,7 @@ export function Studio() {
           </p>
           <Link
             href="/about"
+            data-cherub-anchor
             className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-pop"
           >
             About the studio
