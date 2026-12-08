@@ -16,7 +16,9 @@ const NECK_Y = 330;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /**
- * Painted backdrop for "Talk to us", split into layers: the cherub rides the
+ * Painted backdrop for "Talk to us", split into layers: on desktop the cherub
+ * glides down from above the screen on scroll and lands under "About the studio"
+ * (data-cherub-anchor); on narrow screens he rides the
  * scroll (down as you scroll down, back up as you scroll up), the woman's head follows the
  * cursor: toward the cherub she looks up, toward her phone she looks down. Touch: cherub only.
  */
@@ -35,6 +37,7 @@ export function TalkScene() {
     const hd = head.current;
     if (!el || !st || !sk || !ch || !hd) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wide = matchMedia("(min-width: 1024px)");
 
     // object-cover by hand, so the layers share one coordinate space
     let sw = 0;
@@ -94,11 +97,36 @@ export function TalkScene() {
       // Tied straight to scroll, both ways: 1 while the section's top is at the
       // bottom of the screen (cherub high, over the section above), 0 once it
       // reaches the top (cherub in place), past that he keeps sinking a little.
-      const top = el.getBoundingClientRect().top;
-      const target = reduced ? 0 : clamp(top / innerHeight, -0.3, 1);
-      away += (target - away) * 0.12;
       const d = reduced ? 10 : 26;
-      ch.style.transform = `translate3d(${x * d - away * sw * 0.05}px, ${y * d - away * sh * 0.5}px, 0) rotate(${x * d * 0.06 - away * 9}deg)`;
+      const anchor = wide.matches
+        ? document.querySelector<HTMLElement>("[data-cherub-anchor]")
+        : null;
+      if (anchor) {
+        // Desktop: he waits above the screen, glides down as the studio
+        // section scrolls up, and lands under "About the studio", wings
+        // brushing the photo. Tied to scroll both ways.
+        const a = anchor.getBoundingClientRect();
+        const r = sk.getBoundingClientRect();
+        const cw = (393 / W) * sw;
+        const chh = (cw * 297) / 393;
+        const baseX = r.left + (728 / W) * sw;
+        const baseY = r.top + (5 / H) * sh;
+        const restX = a.left - cw * 0.3;
+        const restY = a.bottom + 12;
+        const target = reduced
+          ? 0
+          : clamp((a.bottom - innerHeight * 0.45) / (innerHeight * 0.55));
+        away += (target - away) * 0.12;
+        const e = away * away * (3 - 2 * away);
+        const cx = restX + e * cw * 0.35;
+        const cy = restY + e * (-chh - 60 - restY);
+        ch.style.transform = `translate3d(${cx - baseX + x * d}px, ${cy - baseY + y * d}px, 0) rotate(${x * d * 0.06 - e * 12}deg)`;
+      } else {
+        const top = el.getBoundingClientRect().top;
+        const target = reduced ? 0 : clamp(top / innerHeight, -0.3, 1);
+        away += (target - away) * 0.12;
+        ch.style.transform = `translate3d(${x * d - away * sw * 0.05}px, ${y * d - away * sh * 0.5}px, 0) rotate(${x * d * 0.06 - away * 9}deg)`;
+      }
       hd.style.transform = `rotate(${look * (reduced ? 4 : 8)}deg)`;
       frame = requestAnimationFrame(tick);
     };
