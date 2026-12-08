@@ -113,12 +113,17 @@ export function TalkScene() {
         const baseY = r.top + (5 / H) * sh;
         const restX = a.left - cw * 0.3;
         const restY = a.bottom + 12;
+        // Flight spans the whole studio section: starts as it peeks in at
+        // the bottom, lands once the link is 60% up the screen
+        const secTop =
+          anchor.closest("section")?.getBoundingClientRect().top ?? a.top;
+        const span = a.bottom - secTop + innerHeight * 0.4;
         const target = reduced
           ? 0
-          : clamp((a.bottom - innerHeight * 0.45) / (innerHeight * 0.55));
+          : clamp((a.bottom - innerHeight * 0.6) / span);
         away += (target - away) * 0.12;
         const e = away * away * (3 - 2 * away);
-        const cx = restX + e * cw * 0.35;
+        const cx = restX + e * cw * 0.8;
         const cy = restY + e * (-chh - 60 - restY);
         ch.style.transform = `translate3d(${cx - baseX + x * d}px, ${cy - baseY + y * d}px, 0) rotate(${x * d * 0.06 - e * 12}deg)`;
       } else {
