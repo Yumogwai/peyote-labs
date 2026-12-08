@@ -66,6 +66,7 @@ export function TalkScene() {
     let py = -1;
     let look = 0;
     let away = 1;
+    let land = 0;
     let frame = 0;
 
     const onMove = (e: PointerEvent) => {
@@ -103,8 +104,8 @@ export function TalkScene() {
         : null;
       if (anchor) {
         // Desktop: he waits above the screen, glides down as the studio
-        // section scrolls up, and lands under "About the studio", wings
-        // brushing the photo. Tied to scroll both ways.
+        // section scrolls up, pauses under "About the studio" (wings brushing
+        // the photo), then carries on down to the woman. Tied to scroll both ways.
         const a = anchor.getBoundingClientRect();
         const r = sk.getBoundingClientRect();
         const cw = (393 / W) * sw;
@@ -123,9 +124,20 @@ export function TalkScene() {
           : clamp((a.bottom - innerHeight * 0.6) / span);
         away += (target - away) * 0.12;
         const e = away * away * (3 - 2 * away);
-        const cx = restX + e * cw * 0.8;
-        const cy = restY + e * (-chh - 60 - restY);
-        ch.style.transform = `translate3d(${cx - baseX + x * d}px, ${cy - baseY + y * d}px, 0) rotate(${x * d * 0.06 - e * 12}deg)`;
+        // Second leg: from under the link down to his spot in the painting,
+        // letter to the woman, done when "Talk to us" fills the screen
+        const gap = el.getBoundingClientRect().top - a.bottom;
+        const goal = reduced
+          ? 1
+          : clamp((innerHeight * 0.6 - a.bottom) / (innerHeight * 0.6 + gap));
+        land += (goal - land) * 0.12;
+        const q = land * land * (3 - 2 * land);
+        const ax = restX + e * cw * 0.8;
+        const ay = restY + e * (-chh - 60 - restY);
+        const cx = ax + (baseX - ax) * q;
+        const cy = ay + (baseY - ay) * q;
+        const tilt = -e * 12 + Math.sin(q * Math.PI) * 8;
+        ch.style.transform = `translate3d(${cx - baseX + x * d}px, ${cy - baseY + y * d}px, 0) rotate(${x * d * 0.06 + tilt}deg)`;
       } else {
         const top = el.getBoundingClientRect().top;
         const target = reduced ? 0 : clamp(top / innerHeight, -0.3, 1);
