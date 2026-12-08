@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type MouseEvent } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { LogoWordmark } from "@/components/logo";
 import { cn } from "@/lib/utils";
+import { GLIDE_KEY, glideTo } from "@/lib/glide";
 
 const LINKS = [
   { href: "/services", label: "Services" },
@@ -23,16 +24,44 @@ export function SiteNav() {
   // Pages that open with a full-bleed painting: content starts under the bar
   const overHero = pathname === "/" || pathname === "/about" || pathname === "/services" || pathname.startsWith("/services/");
 
-  // On the home page, glide to #talk instead of jumping
-  const goTalk = (e: MouseEvent<HTMLAnchorElement>) => {
-    setOpen(false);
+  const router = useRouter();
+
+  // Every link to /#talk glides there. From another page: open home at the top, then glide.
+  useEffect(() => {
+    const onClick = (e: globalThis.MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a");
+      const href = a?.getAttribute("href");
+      if (href !== "/#talk" && href !== "#talk") return;
+      e.preventDefault();
+      setOpen(false);
+      const el = document.getElementById("talk");
+      if (location.pathname === "/" && el) {
+        glideTo(el);
+        history.replaceState(null, "", "/#talk");
+        return;
+      }
+      sessionStorage.setItem(GLIDE_KEY, "talk");
+      router.push("/", { scroll: true });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [router]);
+
+  // Arrived on home from a Talk link elsewhere: let the hero land, then glide down
+  useEffect(() => {
     if (pathname !== "/") return;
-    const el = document.getElementById("talk");
-    if (!el) return;
-    e.preventDefault();
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-    history.replaceState(null, "", "/#talk");
-  };
+    const id = sessionStorage.getItem(GLIDE_KEY);
+    if (!id) return;
+    sessionStorage.removeItem(GLIDE_KEY);
+    const timer = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      glideTo(el);
+      history.replaceState(null, "", `/#${id}`);
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   // Same bar on every page: floats, no ground, no border, same size and insets
   return (
@@ -67,7 +96,6 @@ export function SiteNav() {
             })}
             <Link
               href="/#talk"
-              onClick={goTalk}
               className="ml-6 rounded-sm border border-pop-strong bg-pop-strong px-4 py-2 text-sm font-medium text-white shadow-lg shadow-pop/20 transition-colors [text-shadow:none] hover:border-[#c01560] hover:bg-[#c01560]"
             >
               Talk to us
@@ -100,8 +128,7 @@ export function SiteNav() {
               ))}
               <Link
                 href="/#talk"
-                onClick={goTalk}
-                className="mt-1 rounded-sm bg-pop-strong px-3 py-3 text-sm font-medium text-white hover:bg-[#c01560]"
+                  className="mt-1 rounded-sm bg-pop-strong px-3 py-3 text-sm font-medium text-white hover:bg-[#c01560]"
               >
                 Talk to us
               </Link>
