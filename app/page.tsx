@@ -20,8 +20,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <SplitPlates />
       <DesertNight>
-        <SplitPlates />
         <WhatWeDo />
       </DesertNight>
       <WhatWeBuild />

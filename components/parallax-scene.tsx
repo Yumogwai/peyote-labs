@@ -96,7 +96,7 @@ export function ParallaxScene({
       />
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_55%,rgba(18,15,12,.6))]" />
       <div
-        className={`absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent ${continues ? 'to-background/85' : 'to-background/80'}`}
+        className={`absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent ${continues ? 'to-background' : 'to-background/80'}`}
       />
 
       {art.map((a) => (
